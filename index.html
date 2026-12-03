@@ -60,6 +60,8 @@ body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset
 .give{display:block;background:var(--yellow-btn);border:3px solid var(--text);box-shadow:3px 3px 0 var(--text);padding:8px 12px;font-size:15px;text-align:center;font-weight:700;text-decoration:none;white-space:nowrap}
 .give:hover{color:var(--text);transform:translate(2px,2px);box-shadow:1px 1px 0 var(--text)}
 .acct{display:none}
+.logout-bar{display:flex;flex-wrap:wrap;gap:10px 16px;align-items:center;justify-content:space-between;border:3px solid var(--text);background:var(--white);padding:8px 8px 8px 14px;margin-bottom:20px;font-size:15px}
+.logout-bar span{overflow-wrap:anywhere}
 .progress{position:absolute;left:0;right:0;bottom:-3px;height:3px}
 .progress i{display:block;width:100%;height:100%;background:var(--olive);transform-origin:left;transform:scaleX(var(--p,0))}
 @media (min-width:901px){
@@ -601,7 +603,8 @@ const tear=(cls='')=>`<svg class="tear ${cls}" aria-hidden="true"><use href="#te
 const ph=(label,ratio='4/3',extra='')=>`<div class="ph" style="aspect-ratio:${ratio};${extra}"><span>${label}</span></div>`;
 const shareBtn=(label='Share the cause')=>`<button class="icon-btn" type="button" data-act="share"><svg width="26" height="26" aria-hidden="true"><use href="#share"></use></svg>${label}</button>`;
 const cloud=(label,big,small)=>`<section class="cloud" aria-label="${label}"><div class="wrap"><p class="h3">${label}</p><p class="big">${big}</p><p style="font-weight:700">${small}</p></div></section>`;
-const pageHero=(eyebrow,title,lead='')=>`<section class="wrap page-hero"><div class="eyebrow">${eyebrow}</div><h1 class="h1" style="margin-top:8px">${title}</h1>${lead?`<p class="lead">${lead}</p>`:''}</section>`;
+const logoutBar=()=>`<div class="logout-bar"><span>Logged in${LIVE.me&&LIVE.me.email?' as <b>'+esc(LIVE.me.email)+'</b>':''}</span><button class="btn s light" type="button" data-act="signout">Log out</button></div>`;
+const pageHero=(eyebrow,title,lead='')=>`<section class="wrap page-hero">${S.role&&/^(My portal|Admin portal)/.test(eyebrow)?logoutBar():''}<div class="eyebrow">${eyebrow}</div><h1 class="h1" style="margin-top:8px">${title}</h1>${lead?`<p class="lead">${lead}</p>`:''}</section>`;
 const status=(cls,txt)=>`<span class="st ${cls}">${txt}</span>`;
 function left(a){
   const ms=T0+a.h*36e5-Date.now(); if(ms<=0) return 'Closed';
@@ -1550,7 +1553,7 @@ function resolve(h){
 }
 function header(navKey){
   $('#chapters').innerHTML=NAV.map(([k,l],i)=>`<a href="#${k}" class="${k===navKey?'on':''}" ${k===navKey?'aria-current="page"':''}><b>${i+1}</b>${l}</a>`).join('')+(S.role?`<a class="m-only" href="#${portalFor[S.role]}">My portal</a>`:`<a class="m-only" href="#signin">Sign in</a>`);
-  $('#acct').innerHTML=S.role?`<a href="#${portalFor[S.role]}">My portal</a><button type="button" data-act="signout">Sign out</button>`:`<a href="#signin">Sign in</a><a href="#enrol">Enrol</a>`;
+  $('#acct').innerHTML=S.role?`<a href="#${portalFor[S.role]}">My portal</a><button type="button" data-act="signout">Log out</button>`:`<a href="#signin">Sign in</a><a href="#enrol">Enrol</a>`;
   const on=$('#chapters a.on'), c=$('#chapters');
   if(on&&getComputedStyle(c).flexDirection==='row') c.scrollLeft=on.offsetLeft-c.clientWidth/2+on.clientWidth/2;
 }
@@ -1631,7 +1634,7 @@ document.addEventListener('click',async e=>{
     case 'like':case 'like-s':{const key=(act==='like-s'?'s-':'')+t.dataset.id;S.liked[key]=!S.liked[key];t.setAttribute('aria-pressed',String(S.liked[key]));const sp=$('span',t);sp.textContent=+sp.textContent+(S.liked[key]?1:-1);break;}
     case 'contact':dialog(`<form data-form="contact" novalidate><button class="x" type="button" data-close aria-label="Close">×</button><h3 class="h3" id="dlg-title">Request contact</h3><p class="muted">Send ${t.dataset.who} a message about ${t.dataset.about}. They reply to the email address you leave.</p><label class="f" for="c-n">Your name<input id="c-n" type="text" autocomplete="name"></label><label class="f" for="c-e">Your email<input id="c-e" type="email" autocomplete="email"></label><label class="f" for="c-m">Message<textarea id="c-m"></textarea></label><p class="err" id="c-err" hidden></p><div class="row-btns"><button class="btn" type="submit">Send message</button><button class="btn light" type="button" data-close>Cancel</button></div></form>`);break;
     case 'as':S.role=t.dataset.role;toast('Viewing as '+(S.role==='admin'?'administrator':S.role));go(S.role==='admin'?'signin-code':portalFor[S.role]);break;
-    case 'signout':if(LIVE.sbc&&LIVE.me){LIVE.signOut();break;}S.role=null;toast('Signed out');go('home');break;
+    case 'signout':if(LIVE.sbc&&LIVE.me){LIVE.signOut();break;}S.role=null;toast('Logged out');go('home');break;
     case 'pay-won':S.ctx={type:'won',id:t.dataset.id};go('checkout');break;
     case 'tprev':case 'tnext':{const tr=$('#track');const n=$$('.slide',tr).length;let i=Math.round(tr.scrollLeft/tr.clientWidth)+(act==='tnext'?1:-1);i=(i+n)%n;tr.scrollTo({left:i*tr.clientWidth,behavior:'smooth'});break;}
     case 'toast':toast(t.dataset.msg);break;
