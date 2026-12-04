@@ -304,7 +304,7 @@ button.kpi:hover{box-shadow:4px 4px 0 var(--text);transform:translate(-2px,-2px)
 .sec-block{border:2px solid var(--text);background:var(--white);padding:10px 12px}
 .sec-block h4{font-size:12px;letter-spacing:.1em;text-transform:uppercase;margin:0 0 4px}
 .perm-tbl th,.perm-tbl td{text-align:center}
-.perm-tbl th:first-child,.perm-tbl td:first-child{text-align:left}
+.perm-tbl th:first-child,.perm-tbl td:first-child,.perm-tbl th:nth-child(2),.perm-tbl td:nth-child(2){text-align:left}
 .perm-tbl th.grp{border-left:3px solid var(--text)}
 .perm-tbl td.grp{border-left:3px solid var(--text)}
 .as-admin{display:flex;flex-wrap:wrap;gap:6px 10px;align-items:center}
@@ -313,6 +313,11 @@ button.kpi:hover{box-shadow:4px 4px 0 var(--text);transform:translate(-2px,-2px)
 .loc-alert::before{content:"!";flex:none;display:inline-grid;place-items:center;width:24px;height:24px;background:var(--pink);color:var(--white);font-weight:700;border-radius:50%}
 /* Full-width yellow band behind a chapter label */
 .band{background:var(--yellow);padding-block:7px;box-shadow:0 0 0 100vmax var(--yellow);clip-path:inset(0 -100vmax)}
+.val-row{counter-increment:val}
+#val-list{counter-reset:val}
+.val-n::before{content:counter(val,decimal-leading-zero);display:inline-grid;place-items:center;width:34px;height:34px;border-radius:10px;background:var(--pink);color:var(--white);font-weight:700;font-size:13px}
+.val-move{display:flex;flex-direction:column;gap:8px;align-items:center}
+.val-move .btn.s{min-width:44px;padding:4px 10px}
 /* Chips, tabs, tables */
 .chips{display:flex;gap:10px;overflow-x:auto;padding:4px 4px 10px;margin:0 -4px;scrollbar-width:thin}
 .chip{flex:none;border:2px solid var(--text);background:var(--white);font-size:15px;font-weight:700;padding:8px 14px;min-height:44px}
@@ -438,6 +443,32 @@ details.q summary::after{color:var(--pink)}
 .panels{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr));gap:48px 40px;margin-top:64px;align-items:start}
 .nl{background:var(--blue);color:var(--white)} .nl a{color:var(--white)}
 @media (max-width:480px){.testi-ctrl{flex-direction:column;align-items:flex-start}}
+
+/* ===== Softer corners (Dec 2026) ===== */
+:root{--r:14px;--r-s:10px}
+.box,.btn,.give,.kpi,.banner,.side-note,fieldset.fs,.tbl,.paperfold,dialog,.way,.art-media,.pick-row,.circle-row,.sec-block,.detail,.vid,.news,.hero-ph,.hero-img,.mphoto,.stamp-in,.loc-alert,.logout-bar,.rcv span,.pages-btn,.top-btn,.toast,.err,details.q,.ph,.testi,.mstamp .lime-bg,.paperfold::before,.paperfold::after,.thumb,.pv,.media,.timeline > div::before{border-radius:var(--r)}
+.btn.s,.amounts span,.file,.sq,.close-x,.mk,.tsec,.countdown,.tag,.ph span,.ph-chip,.cd,input[type=text],input[type=email],input[type=tel],input[type=url],input[type=password],input[type=number],input[type=search],input[type=date],select,textarea,.corner-lbl{border-radius:var(--r-s)}
+.chip,.st,.chip .n,.bar-p,.bar-p i,.switch button{border-radius:999px}
+.switch button::after{border-radius:50%}
+.chapters a b{border-radius:8px}
+.tab{border-radius:10px 10px 0 0}
+.tsec+.tsec{margin-top:8px}
+.detail,.tbl,.news,.vid,.testi,.box > .ph:first-child{overflow:hidden}
+.box > .media:first-child,.box > .ph:first-child,.box > .mphoto:first-child,.news > .ph:first-child{border-radius:calc(var(--r) - 3px) calc(var(--r) - 3px) 0 0}
+.news .ph{border-radius:0}
+.media .playing{border-radius:inherit}
+
+/* Tab bars: arrows plus an always-visible scroll track (admin portal and other portals) */
+.tabs-wrap{display:flex;align-items:stretch;gap:6px;border-bottom:3px solid var(--text)}
+.tabs-wrap .tabs{flex:1;min-width:0;border-bottom:0;margin-bottom:0}
+.tabs-wrap .tab{margin-bottom:0}
+.tabs-arr{flex:none;width:40px;border:2px solid var(--text);border-bottom:0;border-radius:10px 10px 0 0;background:var(--white);font-size:24px;font-weight:700;line-height:1}
+.tabs-arr[disabled]{opacity:.25;cursor:default}
+.tabs-track{position:relative;height:8px;background:var(--grey);border-radius:999px;margin:8px 0 24px;cursor:pointer}
+.tabs-track i{position:absolute;top:0;bottom:0;left:0;background:var(--pink);border-radius:999px;min-width:40px}
+.tabs-wrap.fits .tabs-arr{display:none}
+.tabs-wrap.fits + .tabs-track{display:none}
+.tabs-wrap.fits{margin-bottom:24px}
 </style>
 
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
@@ -595,7 +626,19 @@ const safeBlock=(id,legal)=>`<fieldset class="fs"><legend>Safety</legend>
   </div></fieldset>`;
 const locAlert=(id,legal)=>`<p class="loc-alert" data-loc-alert="${id}" ${legal?'hidden':''}><span><b>Evangelism is not legal where you work.</b> This location is only seen by administrators and is never shown on the site. Keep it general (a region is enough) and don't name villages, streets or meeting places.</span></p>`;
 const safeOk=id=>$(`#${id}-legal`).checked||$$(`[data-safe="${id}"]`).every(x=>x.checked);
-const valRow=(x={t:'',d:''})=>`<div class="pick-row val-row" style="align-items:flex-start"><div class="stack" style="gap:8px;flex:1 1 300px"><label class="f">Value<input type="text" data-val-t value="${esc(x.t)}"></label><label class="f">What it means<textarea data-val-d style="min-height:70px">${esc(x.d)}</textarea></label></div><button class="link" type="button" data-act="val-del">Remove</button></div>`;
+const VALUES_PAGE={intro:'[Short introduction: why these values matter to Expression is Devotion.]'};
+const valRow=(x={t:'',d:''})=>`<div class="pick-row val-row" style="align-items:flex-start"><span class="val-n" aria-hidden="true"></span><div class="stack" style="gap:8px;flex:1 1 300px"><label class="f">Value<input type="text" data-val-t value="${esc(x.t)}" placeholder="e.g. Faithfulness"></label><label class="f">What it means<textarea data-val-d style="min-height:70px" placeholder="What this value means for missions, artists and supporters">${esc(x.d)}</textarea></label></div><div class="val-move"><button class="btn s light" type="button" data-act="val-up" aria-label="Move up">↑</button><button class="btn s light" type="button" data-act="val-down" aria-label="Move down">↓</button><button class="link" type="button" data-act="val-del">Remove</button></div></div>`;
+function valuesTab(){
+  return `<div class="side-note" style="margin-bottom:16px;font-size:15px"><b>Shown on</b>: the <a href="#values">Our values</a> page, and as a short list on the Enrol your mission page. Nothing changes on the site until you press Publish, and every publish is written to the audit log.</div>
+  <form class="stack" data-form="values" novalidate style="gap:18px;max-width:920px">
+    <fieldset class="fs"><legend>Introduction</legend><label class="f" for="val-intro">Text at the top of the Our values page<textarea id="val-intro" style="min-height:80px">${esc(VALUES_PAGE.intro)}</textarea></label></fieldset>
+    <fieldset class="fs"><legend>Values</legend><p class="hint">Use the arrows to change the order. The numbers on the page follow this order.</p>
+      <div class="pick" id="val-list">${VALUES.map(valRow).join('')}</div>
+      <button class="btn s light" type="button" data-act="val-add" style="justify-self:start">+ Add a value</button></fieldset>
+    <p class="err" id="val-err" hidden></p>
+    <div class="row-btns"><button class="btn" type="submit">Publish values</button><a class="link" href="#values">View the Our values page</a></div>
+  </form>`;
+}
 const totalsRow=()=>`<div class="totals">${SITE.show.missions?`<div><div class="lbl">Missions supported</div><div class="big">${fmtN(STAT.missions())}</div></div>`:''}${SITE.show.helped?`<div class="lbl">${fmtN(STAT.helped())} people helped</div>`:''}</div>`;
 
 /* ---------------- Small templates ---------------- */
@@ -644,7 +687,8 @@ const missionOptions=(withPlatform)=>Object.values(MISSIONS).map(m=>`<option val
 const needRole=(role,label)=>S.role===role?'':`<div class="banner"><span>Mockup view of the ${label}. In the live site you reach this after signing in.</span><button class="btn s light" type="button" data-act="as" data-role="${role}">View as ${label.split(' ')[0].toLowerCase()}</button></div>`;
 function tabs(id,list){
   const cur=S.tab[id]||list[0][0];
-  return `<div class="tabs" role="tablist" aria-label="Sections">${list.map(([k,l])=>`<button class="tab" role="tab" type="button" aria-selected="${k===cur}" data-tab="${id}" data-k="${k}">${l}</button>`).join('')}</div>
+  return `<div class="tabs-wrap"><button class="tabs-arr" type="button" data-act="tabs-l" aria-label="Scroll tabs left" tabindex="-1">‹</button><div class="tabs" role="tablist" aria-label="Sections">${list.map(([k,l])=>`<button class="tab" role="tab" type="button" aria-selected="${k===cur}" data-tab="${id}" data-k="${k}">${l}</button>`).join('')}</div><button class="tabs-arr" type="button" data-act="tabs-r" aria-label="Scroll tabs right" tabindex="-1">›</button></div>
+  <div class="tabs-track" aria-hidden="true"><i></i></div>
   ${list.map(([k,,html])=>`<section role="tabpanel" data-panel="${id}" data-k="${k}" ${k===cur?'':'hidden'}>${html}</section>`).join('')}`;
 }
 
@@ -759,7 +803,7 @@ V.join=()=>`${pageHero('Chapter 6 · Join in','Your part in the story.','Bid, gi
       <h2 class="h2" style="font-weight:400">Pray</h2>
       <p>Receive prayer points from the missions, about once a month. <a href="#newsletter">Or follow the whole story through the newsletter.</a></p>
       <label class="f" for="pray-email">Email address<input id="pray-email" type="email" placeholder="you@example.com"></label>
-      <fieldset class="amounts"><legend>Pray for</legend>${Object.values(MISSIONS).map(m=>`<label><input type="checkbox" name="pray" value="${m.id}" checked><span>${m.name}</span></label>`).join('')}</fieldset>
+      <fieldset class="amounts"><legend>Pray for</legend><label><input type="checkbox" name="pray" value="exd" checked><span>Expression is Devotion</span></label>${Object.values(MISSIONS).map(m=>`<label><input type="checkbox" name="pray" value="${m.id}" checked><span>${m.name}</span></label>`).join('')}</fieldset>
       <button class="btn s light" type="submit" style="align-self:flex-start">Send me prayer points</button>
     </form>
     <div class="stack" style="gap:12px">
@@ -937,7 +981,7 @@ V.newsletter=()=>`${pageHero('Newsletter','Newsletter','Get a taste of what we a
     </div>
     <div class="stack">
       <article><div class="eyebrow">Closing soon</div>${live().sort((a,b)=>a.h-b.h).slice(0,3).map(a=>`<p style="margin-top:8px"><a href="#auction-${a.id}"><b>${a.title}</b></a><br><span class="muted">${eur(a.bid)} · ${left(a)}</span></p>`).join('')}</article>
-      <article><div class="eyebrow">Prayer points</div><ul style="padding-left:20px;margin-top:8px"><li>[Prayer point]</li><li>[Prayer point]</li></ul></article>
+      <article><div class="eyebrow">Prayer points</div><ul style="padding-left:20px;margin-top:8px">${PRAYER.filter(p=>NL_PRAYER.items.includes(p.id)).map(p=>`<li><b>${esc(srcName(p.src))}:</b> ${esc(p.text)}</li>`).join('')||'<li>[Prayer point]</li>'}</ul></article>
       <form data-form="nl" class="stack" style="gap:12px" novalidate>
         <h3>Get the next issue</h3>
         <label class="f" for="nl-email">Email address<input id="nl-email" type="email" placeholder="you@example.com" autocomplete="email"></label>
@@ -1283,13 +1327,13 @@ ${tabs('mis',[
 const J=(to,label)=>({jump:to,label}), P=(page,tab,k,label)=>({page,tab,k,label});
 const GUIDE=[
  ['home','1 · The drop',[
-   ['Hero photo','Uploaded by the website manager',J('sf-hero','Hero photo')],
+   ['Hero photo','Uploaded by the content manager',J('sf-hero','Hero photo')],
    ['Drop name, headline and intro text','Written into the site design','Fixed text for now'],
    ['Countdown','The drop’s closing date','Fixed for now'],
    ['Buttons: Bid now, Give directly, Newsletter','Links to the art, give and newsletter pages','Fixed links']],
   'The drop page also shows a short version of chapters 2 to 6. Pick a chapter in the list to see where that part comes from.'],
  ['how-it-works','2 · How it works',[
-   ['Step videos (drop page and How it works page)','Uploaded by the website manager',J('sf-videos','How it works videos')],
+   ['Step videos (drop page and How it works page)','Uploaded by the content manager',J('sf-videos','How it works videos')],
    ['Step titles and texts','Written into the site design','Fixed text for now'],
    ['How your money travels','Written into the site design','Fixed text for now'],
    ['Questions (FAQ)','Written into the site design','Fixed text for now']]],
@@ -1308,7 +1352,7 @@ const GUIDE=[
    ['Rounded corner: mission photo and name','The mission the artist chose, with that mission’s main photo',P('portal-missionary','mis','page','Missionary portal › Mission page')],
    ['Current bid and time left','Bids placed and the auction’s closing date','Counts by itself']]],
  ['stories','5 · The fruit',[
-   ['Testimony frame (drop page)','Chosen by the website manager, up to 3',J('sf-frame','Testimony frame')],
+   ['Testimony frame (drop page)','Chosen by the content manager, up to 3',J('sf-frame','Testimony frame')],
    ['Short quote in the frame','The missionary’s “Short quote for the website”, or a quote you ask for',P('portal-missionary','mis','post','Missionary portal › Share the fruit')],
    ['Stories and news page','Testimonies shared by missionaries, once approved',P('admin','adm','tst','Admin › Testimonies')],
    ['News from the field (drop page)','The 3 newest approved stories, or chosen by hand',J('sf-news','News from the field')],
@@ -1316,8 +1360,9 @@ const GUIDE=[
  ['join','6 · Join in',[
    ['Ways to take part (the cards)','Written into the site design','Fixed text for now'],
    ['How you can support us: Donate, Pray, Connect','Written into the site design','Fixed text for now'],
-   ['Our values (Bring a mission and the Our values page)','Entered by the website manager',J('sf-values','Our values')],
+   ['Our values (Bring a mission and the Our values page)','Entered by the content manager',P('admin','adm','values','Admin › Our values')],
    ['Missions to choose in Give directly','Approved missions','Updates by itself'],
+   ['Prayer points (Newsletter page and prayer emails)','Prayer requests from missions, plus your own, chosen by the content manager',P('admin','adm','prayer','Admin › Prayer points')],
    ['Newsletter page (Follow the story)','Written into the site design','Fixed text for now']]]
 ];
 function guidePanel(i){
@@ -1332,7 +1377,7 @@ function siteTab(){
   const mOpts=Object.values(MISSIONS).map(m=>[m.id,`${m.name} · ${m.legal?m.country:'location withheld'}`]);
   const aOpts=live().map(a=>[a.id,`${a.title} · ${ARTISTS[a.artist].name}`]);
   return `<form class="stack" data-form="site" novalidate style="gap:22px;max-width:920px">
-  <div class="banner" style="background:var(--yellow)"><span><b>Website content.</b> Open to administrators with the <b>Website</b> permission. Nothing changes on the site until you press Publish, and every publish is written to the audit log.</span></div>
+  <div class="banner" style="background:var(--yellow)"><span><b>Website content.</b> Open to administrators with the <b>Content</b> permission. Nothing changes on the site until you press Publish, and every publish is written to the audit log.</span></div>
   <div class="box pad stack" style="gap:14px;box-shadow:5px 5px 0 var(--text)">
     <div class="row-btns" style="align-items:flex-end"><label class="f" for="guide-sel" style="flex:1 1 260px">Which page do you want to update?<select id="guide-sel">${GUIDE.map((g,i)=>`<option value="${i}">${g[1]}</option>`).join('')}</select></label><a class="btn s light" id="guide-view" href="#home">View this page</a></div>
     <div id="guide-panel">${guidePanel(0)}</div>
@@ -1373,8 +1418,7 @@ function siteTab(){
   </fieldset>
 
   <fieldset class="fs" id="sf-values"><legend>Our values</legend>${where('The Our values page, and the Enrol your mission page')}
-    <div class="pick" id="val-list">${VALUES.map(valRow).join('')}</div>
-    <button class="btn s light" type="button" data-act="val-add" style="justify-self:start">+ Add a value</button>
+    <p>Our values now has its own tab. <button class="link" type="button" data-tabgo="adm" data-k="values">Open Our values →</button></p>
   </fieldset>
 
   <fieldset class="fs" id="sf-counters"><legend>Counters</legend>${where('The drop · Chapters 3 and 5, and the yellow bands on other pages')}
@@ -1393,34 +1437,39 @@ function siteToggle(){$$('[data-when]').forEach(el=>{const [n,v]=el.dataset.when
 
 
 /* ---------- Administrators, permissions and visibility ---------- */
-const PERMS=[['miss','Missionaries'],['arts','Artists'],['auc','Auctions'],['pay','Payments'],['web','Website'],['rules','Site rules'],['log','Audit log'],['super','Super-admin']];
-const ADMINS=[
-  {n:'[Super-admin]',p:{miss:1,arts:1,auc:1,pay:1,web:1,rules:1,log:1,super:1}},
-  {n:'[Admin A]',p:{miss:1,arts:1,auc:0,pay:1,web:0,rules:0,log:1,super:0}},
-  {n:'[Admin B]',p:{miss:0,arts:1,auc:1,pay:0,web:0,rules:0,log:1,super:0}},
-  {n:'[Admin C]',p:{miss:1,arts:0,auc:1,pay:1,web:0,rules:1,log:1,super:0}},
-  {n:'[Website manager]',p:{miss:0,arts:0,auc:0,pay:0,web:1,rules:0,log:0,super:0}}];
-const TABPERM={site:'web',tst:'web',miss:'miss',arts:'arts',auc:'auc',pay:'pay',users:'super',log:'log',config:'rules'};
+const PERMS=[['miss','Missionaries'],['arts','Artists'],['auc','Auctions'],['pay','Payments'],['web','Content'],['rules','Site rules'],['log','Audit log'],['super','Super-admin']];
+const ROLES=[
+  ['super','Super-admin',{miss:1,arts:1,auc:1,pay:1,web:1,rules:1,log:1,super:1}],
+  ['content','Content manager',{web:1}],
+  ['art','Art manager',{arts:1,auc:1}],
+  ['mission','Mission manager',{miss:1}],
+  ['finance','Finance manager',{pay:1,log:1}],
+  ['it','IT manager',{rules:1,log:1}],
+  ['custom','Custom',null]];
+const rolePerms=k=>{const p={};PERMS.forEach(([x])=>p[x]=0);const r=ROLES.find(x=>x[0]===k);if(r&&r[2])Object.assign(p,r[2]);return p;};
+const matchRole=p=>{const r=ROLES.find(([k,,pr])=>pr&&PERMS.every(([x])=>(+!!p[x])===(+!!pr[x])));return r?r[0]:'custom';};
+const ADMINS=['super','content','art','mission','finance','it'].map(k=>({n:'['+ROLES.find(r=>r[0]===k)[1]+']',role:k,p:rolePerms(k)}));
+const TABPERM={site:'web',tst:'web',prayer:'web',values:'web',miss:'miss',arts:'arts',auc:'auc',pay:'pay',users:'super',log:'log',config:'rules'};
 const me=()=>ADMINS[S.adminAs||0];
 const canSee=k=>!TABPERM[k]||me().p.super||!!me().p[TABPERM[k]];
-const roleLabel=()=>me().p.super?'Super-admin':'Administrator · '+(PERMS.filter(([k])=>me().p[k]).map(x=>x[1]).join(', ')||'no permissions yet');
+const roleLabel=()=>me().role!=='custom'?ROLES.find(r=>r[0]===me().role)[1]:'Custom · '+(PERMS.filter(([k])=>me().p[k]).map(x=>x[1]).join(', ')||'no permissions yet');
 function admTabs(list){const l=list.filter(([k])=>canSee(k));if(!l.some(([k])=>k===S.tab.adm))S.tab.adm=l[0][0];return l;}
 function usersTab(){
-  return `<p class="muted" style="margin-bottom:12px">Only a super-admin assigns permissions. Each tick opens that tab in the admin portal for that person. <b>Website</b> covers Website content and Testimonies. <b>Site rules</b> and <b>Audit log</b> control who can see those tabs. <b>Super-admin</b> includes everything, and every change here is written to the audit log.</p>
-  <div class="tbl"><table class="perm-tbl" style="min-width:860px"><thead><tr><th>Administrator</th>${PERMS.map(([k,l])=>`<th class="${['rules','super'].includes(k)?'grp':''}">${l}</th>`).join('')}<th>Two-step</th></tr></thead><tbody>
-  ${ADMINS.map((a,i)=>`<tr><td><b>${a.n}</b></td>${PERMS.map(([k,l])=>`<td class="${['rules','super'].includes(k)?'grp':''}"><label class="check" style="justify-content:center"><input type="checkbox" data-perm="${k}" data-ai="${i}" ${a.p[k]?'checked':''} ${(a.p.super&&k!=='super')||(i===0&&k==='super')?'disabled':''} aria-label="${a.n}: ${l}"></label></td>`).join('')}<td>${status('done','On')}</td></tr>`).join('')}
+  return `<p class="muted" style="margin-bottom:12px">Only a super-admin assigns roles and permissions. Choosing a <b>role</b> ticks the permissions that belong to it; changing a tick by hand makes the role <b>Custom</b>. Each tick opens that tab in the admin portal for that person. <b>Content</b> covers Website content, Testimonies, Prayer points and Our values. <b>Site rules</b> and <b>Audit log</b> control who can see those tabs. <b>Super-admin</b> includes everything, and every change here is written to the audit log.</p>
+  <div class="tbl"><table class="perm-tbl" style="min-width:1000px"><thead><tr><th>Administrator</th><th>Role</th>${PERMS.map(([k,l])=>`<th class="${['rules','super'].includes(k)?'grp':''}">${l}</th>`).join('')}<th>Two-step</th></tr></thead><tbody>
+  ${ADMINS.map((a,i)=>`<tr><td><b>${a.n}</b></td><td><select data-role-ai="${i}" aria-label="Role of ${a.n}" style="min-height:40px;padding:4px 8px;width:auto" ${i===0?'disabled':''}>${ROLES.map(([k,l])=>`<option value="${k}" ${a.role===k?'selected':''}>${l}</option>`).join('')}</select></td>${PERMS.map(([k,l])=>`<td class="${['rules','super'].includes(k)?'grp':''}"><label class="check" style="justify-content:center"><input type="checkbox" data-perm="${k}" data-ai="${i}" ${a.p[k]?'checked':''} ${(a.p.super&&k!=='super')||(i===0&&k==='super')?'disabled':''} aria-label="${a.n}: ${l}"></label></td>`).join('')}<td>${status('done','On')}</td></tr>`).join('')}
   </tbody></table></div>
   <p class="hint" style="margin-top:10px">There must always be at least one super-admin, so the first one can't be unticked here. Use "Signed in as" above to check what each administrator sees.</p>`;
 }
 /* Audit log with who / role filters */
 const LOG=[
-  {when:'[dd/mm hh:mm]',who:'[Admin B]',role:'Auctions',action:'Approved auction',item:'Dawn over Kibera'},
-  {when:'[dd/mm hh:mm]',who:'[Admin A]',role:'Payments',action:'Approved payment (1 of 2)',item:'Clinic Light · tranche 1'},
-  {when:'[dd/mm hh:mm]',who:'[Admin C]',role:'Payments',action:'Approved payment (2 of 2)',item:'Clinic Light · tranche 1'},
-  {when:'[dd/mm hh:mm]',who:'[Super-admin]',role:'Super-admin',action:'Changed permissions',item:'[Admin B]'},
-  {when:'[dd/mm hh:mm]',who:'[Admin A]',role:'Payments',action:'Opened restricted document',item:'[Mission bank details]'},
-  {when:'[dd/mm hh:mm]',who:'[Website manager]',role:'Website',action:'Published website content',item:'The drop page'}];
-function roleOf(a){return /permission/i.test(a)?'Super-admin':/rules/i.test(a)?'Site rules':/payment|restricted/i.test(a)?'Payments':/auction/i.test(a)?'Auctions':/artist/i.test(a)?'Artists':/mission application|missionar/i.test(a)?'Missionaries':'Website';}
+  {when:'[dd/mm hh:mm]',who:'[Art manager]',role:'Auctions',action:'Approved auction',item:'Dawn over Kibera'},
+  {when:'[dd/mm hh:mm]',who:'[Finance manager]',role:'Payments',action:'Approved payment (1 of 2)',item:'Clinic Light · tranche 1'},
+  {when:'[dd/mm hh:mm]',who:'[Super-admin]',role:'Payments',action:'Approved payment (2 of 2)',item:'Clinic Light · tranche 1'},
+  {when:'[dd/mm hh:mm]',who:'[Super-admin]',role:'Super-admin',action:'Changed permissions',item:'[Art manager]: role set to Art manager'},
+  {when:'[dd/mm hh:mm]',who:'[Finance manager]',role:'Payments',action:'Opened restricted document',item:'[Mission bank details]'},
+  {when:'[dd/mm hh:mm]',who:'[Content manager]',role:'Content',action:'Published website content',item:'The drop page'}];
+function roleOf(a){return /permission/i.test(a)?'Super-admin':/rules/i.test(a)?'Site rules':/payment|restricted/i.test(a)?'Payments':/auction/i.test(a)?'Auctions':/artist/i.test(a)?'Artists':/mission application|missionar/i.test(a)?'Missionaries':'Content';}
 const logRows=()=>{const r=LOG.filter(x=>(!S.alWho||x.who===S.alWho)&&(!S.alRole||x.role===S.alRole));
   return {html:r.map(x=>`<tr><td style="white-space:nowrap">${x.when}</td><td>${x.who}</td><td>${x.role}</td><td>${x.action}</td><td>${x.item}</td></tr>`).join('')||'<tr><td colspan="5" class="muted">Nothing matches these filters.</td></tr>',n:r.length};};
 function auditTab(){const r=logRows();
@@ -1471,6 +1520,32 @@ function openItem(id){
   $('#dlg').classList.add('wide');
 }
 
+/* ---------- Prayer points: from missions (Share the fruit · Prayer request) and from Expression is Devotion ---------- */
+const PRAYER=[
+  {id:'p1',src:'clinic',text:'[Prayer point from Clinic Light, e.g. health and rest for the night-shift nurses.]',from:'Share the fruit · [date]',inNl:true},
+  {id:'p2',src:'water',text:'[Prayer point from Water for Ngong, e.g. a good result from the pump test.]',from:'Share the fruit · [date]',inNl:true},
+  {id:'p3',src:'bible',text:'[Prayer point from Bible Translation.]',from:'Share the fruit · [date]',inNl:false},
+  {id:'p4',src:'exd',text:'[Prayer point for Expression is Devotion, e.g. wisdom in choosing the next missions.]',from:'Content manager · [date]',inNl:true}];
+const PRAY_SUBS={exd:58,clinic:41,water:37,bible:22,school:9,refuge:14,bread:11};
+const NL_PRAYER={items:PRAYER.filter(p=>p.inNl).map(p=>p.id)};
+const srcName=k=>k==='exd'?'Expression is Devotion':((MISSIONS[k]||{}).name||k);
+const ppRow=p=>`<div class="pick-row" data-pp="${p.id}" style="align-items:flex-start"><div class="stack" style="gap:6px;flex:1 1 320px"><label class="check"><input type="checkbox" data-pp-in ${p.inNl?'checked':''}><span><b>${esc(srcName(p.src))}</b> <span class="muted">· ${p.from}</span></span></label><textarea data-pp-text aria-label="Prayer point from ${esc(srcName(p.src))}" style="min-height:60px">${esc(p.text)}</textarea></div><button class="link" type="button" data-act="pp-del">Remove</button></div>`;
+const ppNew=()=>PRAYER.filter(p=>!p.inNl&&p.src!=='exd').length;
+function prayerTab(){
+  return `<div class="side-note" style="margin-bottom:16px;font-size:15px"><b>Where prayer points come from</b>: missions send them with the <b>Prayer request</b> section when they share something from their portal (Share the fruit). Prayer points for Expression is Devotion itself are added here. Tick the ones for the next newsletter and prayer email, edit the wording if needed, then publish. They show under Prayer points on the Newsletter page and go to everyone who asked for prayer points on the Join in page, each person only for what they ticked under "Pray for".</div>
+  <form class="stack" data-form="prayer" novalidate style="gap:18px;max-width:920px">
+    <fieldset class="fs"><legend>Add a prayer point for Expression is Devotion</legend>
+      <label class="f" for="pp-new">Prayer point<textarea id="pp-new" style="min-height:70px" placeholder="e.g. Pray for wisdom as we choose the next missions"></textarea></label>
+      <button class="btn s light" type="button" data-act="pp-add" style="justify-self:start">+ Add prayer point</button></fieldset>
+    <fieldset class="fs"><legend>Prayer points for the next newsletter</legend>
+      <p class="hint">${ppNew()?`<b>${ppNew()} new</b> from missions, not yet ticked.`:'Nothing new from the missions.'}</p>
+      <div class="pick" id="pp-list">${PRAYER.map(ppRow).join('')}</div></fieldset>
+    <fieldset class="fs"><legend>Who receives prayer points</legend>
+      <div class="circles">${Object.entries(PRAY_SUBS).map(([k,n])=>`<div class="circle-row"><b style="padding-left:6px">${esc(srcName(k))}</b><span class="cnt">${n} people</span></div>`).join('')}</div></fieldset>
+    <p class="err" id="pp-err" hidden></p>
+    <div class="row-btns"><button class="btn" type="submit">Publish to the newsletter</button><a class="link" href="#newsletter">View the Newsletter page</a></div>
+  </form>`;
+}
 const Q={
   testimony:[{id:'q9',t:'[Pump test results] · Water for Ngong',s:'Mission update · Newsletter · sent [date] · also for the website',story:{id:'pump-test',m:'water',type:'Mission update',title:'[Pump test results]',quote:'[Short quote from the Water for Ngong team.]',milestone:'Progress towards tranche 2',likes:0,date:'2026-11-10'}}],
   missionary:[{id:'q10',t:'Bread and Word · location withheld',s:'Evangelism not legal · needs a safety check before publishing',legal:false},{id:'q1',t:'[Mission name] · Uganda',s:'Application with photos, video and voice note'},{id:'q2',t:'[Mission name] · Romania',s:'Application, call held [date]'}],
@@ -1483,11 +1558,13 @@ V.admin=()=>`${pageHero('Admin portal','Approvals and oversight','')}
 <section class="wrap sec" style="padding-top:20px"><div class="stack" style="gap:20px">${needRole('admin','admin portal')}
 <div class="banner" style="background:var(--white)"><span class="as-admin"><label for="as-admin">Signed in as</label><select id="as-admin" ${LIVE.admin?'disabled':''}>${ADMINS.map((a,i)=>`<option value="${i}" ${i===(S.adminAs||0)?'selected':''}>${a.n}</option>`).join('')}</select><span>· two-step verified · role: <b>${roleLabel()}</b></span></span>${LIVE.admin?'<span class="muted">Every approval is saved to the audit log.</span>':'<span class="muted">Mockup: switch person to see which tabs they get. Every approval is written to the audit log.</span>'}</div>
 ${tabs('adm',admTabs([
- ['dash','Overview',`<div class="kpis">${[[Q.testimony.length,'Testimonies to approve','tst'],[Q.missionary.length,'Missionary applications','miss'],[Q.artist.length,'Artist applications','arts'],[Q.auction.length,'Auctions to approve','auc'],[Q.payment.length,'Payments to release','pay']].filter(([n,l,k])=>canSee(k)).map(([n,l,k])=>`<button class="kpi" type="button" data-tabgo="adm" data-k="${k}" style="text-align:left;cursor:pointer"><b>${n}</b><span>${l}</span></button>`).join('')}</div>
+ ['dash','Overview',`<div class="kpis">${[[Q.testimony.length,'Testimonies to approve','tst'],[ppNew(),'New prayer points','prayer'],[Q.missionary.length,'Missionary applications','miss'],[Q.artist.length,'Artist applications','arts'],[Q.auction.length,'Auctions to approve','auc'],[Q.payment.length,'Payments to release','pay']].filter(([n,l,k])=>canSee(k)).map(([n,l,k])=>`<button class="kpi" type="button" data-tabgo="adm" data-k="${k}" style="text-align:left;cursor:pointer"><b>${n}</b><span>${l}</span></button>`).join('')}</div>
    <div class="box pad stack" style="margin-top:20px"><h2 class="h3">Success measures</h2><div class="two"><label class="f" for="rp-from">Reporting period from<input id="rp-from" type="date"></label><label class="f" for="rp-to">to<input id="rp-to" type="date"></label></div>
    <div class="tbl"><table><thead><tr><th>Measure</th><th>Target</th><th>This period</th></tr></thead><tbody><tr><td>Testimonies per mission</td><td>1 a month</td><td>[n]</td></tr><tr><td>Applications vetted</td><td>Every [n] weeks</td><td>[n]</td></tr><tr><td>Upload to live, social posts</td><td>[baseline]</td><td>[time]</td></tr><tr><td>Funds raised</td><td>—</td><td>[amount]</td></tr></tbody></table></div></div>`],
  ['site','Website content',siteTab()],
- ['tst','Testimonies',`<div class="side-note" style="margin-bottom:16px;font-size:15px"><b>Where these come from</b>: missionaries share them from their portal (Share the fruit). Administrators with the <b>Website</b> permission approve them. Once approved, the message is sent or posted, and, if the missionary ticked "Also publish on the website", it appears under The fruit: the Stories and news page, News from the field and the testimony frame choices. Milestone evidence also goes to the payment approvers.</div>${Q.testimony.length?qList('testimony'):'<p class="muted">Nothing waiting for approval.</p>'}`],
+ ['tst','Testimonies',`<div class="side-note" style="margin-bottom:16px;font-size:15px"><b>Where these come from</b>: missionaries share them from their portal (Share the fruit). Administrators with the <b>Content</b> permission approve them. Once approved, the message is sent or posted, and, if the missionary ticked "Also publish on the website", it appears under The fruit: the Stories and news page, News from the field and the testimony frame choices. Milestone evidence also goes to the payment approvers.</div>${Q.testimony.length?qList('testimony'):'<p class="muted">Nothing waiting for approval.</p>'}`],
+ ['prayer','Prayer points',prayerTab()],
+ ['values','Our values',valuesTab()],
  ['miss','Missionary applications',qList('missionary')],
  ['arts','Artist applications',qList('artist')],
  ['auc','Auction readiness',qList('auction')],
@@ -1498,7 +1575,7 @@ ${tabs('adm',admTabs([
 ]))}</div></section>`;
 
 /* ---------- Info pages ---------- */
-V.values=()=>`${pageHero('About us','Our values','[Short introduction: why these values matter to Expression is Devotion.]')}
+V.values=()=>`${pageHero('About us','Our values',esc(VALUES_PAGE.intro))}
 <section class="wrap sec" style="padding-top:24px"><div class="values-grid">${VALUES.map((x,i)=>`<article class="box pad stack" style="gap:10px"><span class="n">${String(i+1).padStart(2,'0')}</span><h2 class="h3">${esc(x.t)}</h2><p>${esc(x.d)}</p></article>`).join('')}</div>
 <div class="row-btns" style="margin-top:40px"><a class="btn" href="#enrol-mission">Enrol your mission</a><a class="btn light" href="#apply-artist">Offer your art</a></div></section>`;
 V.about=()=>`${pageHero('About us','Expression is devotion','[Who we are, why we started, and the community behind the platform.]')}
@@ -1557,7 +1634,18 @@ function header(navKey){
   const on=$('#chapters a.on'), c=$('#chapters');
   if(on&&getComputedStyle(c).flexDirection==='row') c.scrollLeft=on.offsetLeft-c.clientWidth/2+on.clientWidth/2;
 }
-function onScroll(){const tb=$('#top-btn');if(tb)tb.hidden=scrollY<600;const h=document.documentElement.scrollHeight-innerHeight;$('#progress').style.setProperty('--p',h>0?Math.min(1,scrollY/h):0);}
+function homeSpy(){
+  const h=(location.hash||'').slice(1)||'home'; if(h!=='home') return;
+  const marks=$$('#app .eyebrow').map(e=>{const m=e.textContent.trim().match(/^Chapter (\d)/);return m?[+m[1]-1,e.closest('section')||e]:null;}).filter(Boolean);
+  if(!marks.length) return;
+  let idx=0; const line=innerHeight*0.4;
+  marks.forEach(([i,el])=>{if(el.getBoundingClientRect().top<=line) idx=Math.max(idx,i);});
+  if(scrollY+innerHeight>=document.documentElement.scrollHeight-4) idx=NAV.length-1;
+  const a=$(`#chapters a[href="#${NAV[idx][0]}"]`); if(!a||a.classList.contains('on')) return;
+  $$('#chapters a.on').forEach(x=>x.classList.remove('on')); a.classList.add('on');
+  const c=$('#chapters'); if(getComputedStyle(c).flexDirection==='row') c.scrollTo({left:a.offsetLeft-c.clientWidth/2+a.clientWidth/2,behavior:'smooth'});
+}
+function onScroll(){homeSpy();const tb=$('#top-btn');if(tb)tb.hidden=scrollY<600;const h=document.documentElement.scrollHeight-innerHeight;$('#progress').style.setProperty('--p',h>0?Math.min(1,scrollY/h):0);}
 addEventListener('scroll',onScroll,{passive:true});
 let depth=0,backing=false;
 function render(count){
@@ -1572,7 +1660,19 @@ function render(count){
   const h1=$('#app h1'); if(h1){h1.setAttribute('tabindex','-1');h1.focus({preventScroll:true});}
   after(h);LIVE.after(h);
 }
+function tabsSync(){
+  $$('.tabs-wrap').forEach(w=>{const t=w.querySelector('.tabs'),tr=w.nextElementSibling,th=tr&&tr.querySelector('i');
+    const fits=t.scrollWidth<=t.clientWidth+2; w.classList.toggle('fits',fits); if(fits||!th) return;
+    const r=t.clientWidth/t.scrollWidth, max=t.scrollWidth-t.clientWidth, pos=max?t.scrollLeft/max:0;
+    th.style.width=(r*100)+'%'; th.style.left=(pos*(100-r*100))+'%';
+    const [l,rb]=w.querySelectorAll('.tabs-arr'); l.disabled=t.scrollLeft<=1; rb.disabled=t.scrollLeft>=max-1;});
+}
+document.addEventListener('scroll',e=>{if(e.target.classList&&e.target.classList.contains('tabs'))tabsSync();},true);
+addEventListener('resize',()=>tabsSync());
+document.addEventListener('click',e=>{requestAnimationFrame(tabsSync);const tr=e.target.closest('.tabs-track');if(!tr)return;const t=tr.previousElementSibling.querySelector('.tabs');const x=(e.clientX-tr.getBoundingClientRect().left)/tr.clientWidth;t.scrollTo({left:x*(t.scrollWidth-t.clientWidth),behavior:'smooth'});});
 function after(h){
+  requestAnimationFrame(tabsSync);
+  if(h==='home') homeSpy();
   if(h==='admin') siteToggle();
   if(h==='supporter'){const el=$('#support-sec');if(el)el.scrollIntoView();}
   tPreview();
@@ -1640,9 +1740,14 @@ document.addEventListener('click',async e=>{
     case 'toast':toast(t.dataset.msg);break;
     case 'val-add':$('#val-list').insertAdjacentHTML('beforeend',valRow());$('#val-list .val-row:last-child input').focus();break;
     case 'val-del':t.closest('.val-row').remove();break;
+    case 'val-up':{const r=t.closest('.val-row');if(r.previousElementSibling){r.parentNode.insertBefore(r,r.previousElementSibling);t.focus();}break;}
+    case 'val-down':{const r=t.closest('.val-row');if(r.nextElementSibling){r.parentNode.insertBefore(r.nextElementSibling,r);t.focus();}break;}
     case 'jump':{const el=$('#'+t.dataset.to);if(el){el.scrollIntoView({block:'start'});el.style.outline='3px solid var(--pink)';setTimeout(()=>el.style.outline='',1600);}break;}
     case 'goto':S.tab[t.dataset.ptab]=t.dataset.pk;go(t.dataset.page);break;
     case 'followers':followersDialog(t.dataset.c);break;
+    case 'pp-add':{const tx=$('#pp-new').value.trim();if(!tx){toast('Write the prayer point first.');break;}const p={id:'p'+Date.now(),src:'exd',text:tx,from:'Content manager · '+new Date().toISOString().slice(0,10),inNl:true};PRAYER.push(p);$('#pp-list').insertAdjacentHTML('beforeend',ppRow(p));$('#pp-new').value='';toast('Added. Publish to put it in the newsletter.');break;}
+    case 'pp-del':{const row=t.closest('[data-pp]');const i=PRAYER.findIndex(p=>p.id===row.dataset.pp);if(i>-1)PRAYER.splice(i,1);row.remove();break;}
+    case 'tabs-l':case 'tabs-r':{const tb=t.parentElement.querySelector('.tabs');tb.scrollBy({left:(t.dataset.act==='tabs-l'?-1:1)*tb.clientWidth*0.7,behavior:'smooth'});break;}
     case 'back':if(depth>0){backing=true;history.back();}else go('home');break;
     case 'top':window.scrollTo({top:0,behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'});break;
     case 'req-quote':toast(`Request sent to ${mName(t.dataset.m)}. It shows under Requests in their portal.`);audit('Asked for a short quote',t.dataset.t);break;
@@ -1762,8 +1867,15 @@ document.addEventListener('change',e=>{
   if(t.dataset.perm){const a=ADMINS[+t.dataset.ai],k=t.dataset.perm;
     if(!me().p.super){t.checked=!t.checked;toast('Only a super-admin can change permissions.');return;}
     a.p[k]=t.checked?1:0;LIVE.setPerm(a,k,t.checked);
-    if(k==='super'){PERMS.forEach(([x])=>{if(x!=='super'){const c=$(`[data-perm="${x}"][data-ai="${t.dataset.ai}"]`);c.disabled=t.checked;if(t.checked){c.checked=true;a.p[x]=1;}}});}
-    audit('Changed permissions',`${a.n}: ${PERMS.find(x=>x[0]===k)[1]} ${t.checked?'on':'off'}`);toast('Permission changed and logged');}
+    if(k==='super'&&t.checked) PERMS.forEach(([x])=>a.p[x]=1);
+    a.role=matchRole(a.p);
+    audit('Changed permissions',`${a.n}: ${PERMS.find(x=>x[0]===k)[1]} ${t.checked?'on':'off'}`);go('admin');toast('Permission changed and logged');return;}
+  if(t.dataset.roleAi!==undefined){const a=ADMINS[+t.dataset.roleAi];
+    if(!me().p.super){toast('Only a super-admin can change roles.');go('admin');return;}
+    const np=t.value==='custom'?a.p:rolePerms(t.value);
+    PERMS.forEach(([x])=>{if(!!np[x]!==!!a.p[x])LIVE.setPerm(a,x,!!np[x]);});
+    a.role=t.value; a.p=np;
+    audit('Changed permissions',`${a.n}: role set to ${ROLES.find(r=>r[0]===t.value)[1]}`);go('admin');toast('Role changed and logged');return;}
 });
 document.addEventListener('change',e=>{
   const t=e.target;
@@ -1807,6 +1919,7 @@ document.addEventListener('submit',e=>{
       const typ=d.secs.some(x=>x.k==='highlight')?'Testimony':'Mission update';
       const story=$('#te-web').checked?{id:'s'+Date.now(),m:'clinic',type:typ,title:d.title,quote:q||(first.length>140?first.slice(0,139)+'…':first),milestone:$('#te-ms').checked?'Evidence for tranche 2 · under review':'Update',likes:0,date:today}:null;
       Q.testimony.push({id:'q'+Date.now(),t:`${esc(d.title)} · Clinic Light`,s:`${typ} · ${TFMT.find(x=>x[0]===d.fmt)[1]} · sent just now${story?' · also for the website':''}`,story,det:{fmt:TFMT.find(x=>x[0]===d.fmt)[1],to:['ig-post','ig-reel','fb-post','tiktok'].includes(d.fmt)?'Posted publicly, no receiver list':d.rcv==='all'?`Everyone on the mailing list (${confirmed().length} people)`:`Selected: ${[...d.groups,...d.people].join(', ')}`,secs:d.secs.map(x=>({l:x.l,sub:x.sub,txt:x.txt,x:x.x})),quote:q,ms:$('#te-ms').checked,web:!!story}});
+      {const pr=d.secs.find(x=>x.k==='prayer'&&x.txt);if(pr)PRAYER.push({id:'p'+Date.now(),src:'clinic',text:pr.txt,from:'Share the fruit · '+today,inNl:false});}
       f.reset();$$('#te-rcv-sel .chip').forEach(b=>b.setAttribute('aria-pressed','false'));tPreview();toast('Sent for approval. It now waits in the admin portal under Testimonies.');break;}
     case 'followers':{const n=v('fo-e').split(/\s+/).filter(emailOk).length;toast(n?`${n} invitation${n>1?'s':''} sent. They join after confirming.`:'Add at least one valid email address.');if(n)f.reset();break;}
     case 'site':{
@@ -1817,9 +1930,6 @@ document.addEventListener('submit',e=>{
       if(r('aMode')==='manual'&&new Set(aPick).size<3){err('site-err','Choose three different artworks.');break;}
       if(!frame.length){err('site-err','Tick at least one testimony for the frame.');break;}
       if(r('nMode')==='manual'&&!news.length){err('site-err','Tick at least one news item, or switch to automatic.');break;}
-      const vals=$$('.val-row',f).map(r=>({t:r.querySelector('[data-val-t]').value.trim(),d:r.querySelector('[data-val-d]').value.trim()})).filter(x=>x.t);
-      if(!vals.length){err('site-err','Keep at least one value.');break;}
-      VALUES.splice(0,VALUES.length,...vals);
       Object.assign(SITE,{heroAlt:g('heroAlt')||'',mMode:r('mMode'),mPick,aMode:r('aMode'),aPick,frame,nMode:r('nMode'),nPick:news.length?news:SITE.nPick});
       if(PEND.hero){SITE.hero=PEND.hero;delete PEND.hero;}
       [0,1,2].forEach(i=>{if(PEND['video'+i]){SITE.videos[i]=PEND['video'+i];delete PEND['video'+i];}});
@@ -1831,6 +1941,17 @@ document.addEventListener('submit',e=>{
       if(!legal||!m.legal){if(!safeOk('mp')){toast('Tick both safety checks first.');break;}}
       Q.missionary.push({id:'q'+Date.now(),t:'Mission page update · '+m.name,s:legal?'Evangelism now marked legal · location will show again':'Evangelism not legal · needs a safety check before publishing',legal,mid:'clinic',upd});
       toast('Sent for approval. An administrator checks it before anything changes on the site.');break;}
+    case 'prayer':{
+      $$('[data-pp]',f).forEach(r=>{const p=PRAYER.find(x=>x.id===r.dataset.pp);if(!p)return;p.text=r.querySelector('[data-pp-text]').value.trim()||p.text;p.inNl=r.querySelector('[data-pp-in]').checked;});
+      const on=PRAYER.filter(p=>p.inNl);
+      if(!on.length){err('pp-err','Tick at least one prayer point for the newsletter.');break;}
+      err('pp-err');NL_PRAYER.items=on.map(p=>p.id);audit('Published prayer points',`${on.length} for the next newsletter`);toast('Published. The Newsletter page shows these prayer points.');break;}
+    case 'values':{
+      const vals=$$('.val-row',f).map(r=>({t:r.querySelector('[data-val-t]').value.trim(),d:r.querySelector('[data-val-d]').value.trim()})).filter(x=>x.t);
+      if(!vals.length){err('val-err','Keep at least one value with a name.');break;}
+      if($$('.val-row',f).some(r=>!r.querySelector('[data-val-t]').value.trim()&&r.querySelector('[data-val-d]').value.trim())){err('val-err','A value has a description but no name. Add a name or remove it.');break;}
+      err('val-err');VALUES.splice(0,VALUES.length,...vals);VALUES_PAGE.intro=v('val-intro').trim()||VALUES_PAGE.intro;
+      audit('Published our values',`${vals.length} values`);toast('Published. The Our values page shows your changes.');break;}
     case 'quote':{const q=v('rq-q').trim();if(!q){toast('Write a short quote first.');break;}Q.missionary.push({id:'q'+Date.now(),t:'Quote for the first story',s:'Short quote for the website · waits for approval',quote:q});f.reset();toast('Quote sent for approval. The website team decides when it shows.');break;}
     case 'impact':{
       const n=v('im-n'), fr=v('im-f'), to=v('im-t');
@@ -2023,7 +2144,7 @@ Object.assign(LIVE,{
     [mine,...rest].filter(Boolean).forEach(a=>{const p={miss:0,arts:0,auc:0,pay:0,web:0,rules:0,log:0,super:0};
       (a.admin_permission||[]).forEach(x=>{if(PERM_UI[x.permission])p[PERM_UI[x.permission]]=1;});
       if(p.super) Object.keys(p).forEach(k=>p[k]=1);
-      ADMINS.push({n:nameOf(a.email),id:a.id,p});});
+      ADMINS.push({n:nameOf(a.email),id:a.id,p,role:matchRole(p)});});
     S.adminAs=0;
     Object.keys(Q).forEach(k=>Q[k]=[]); Object.keys(QD).forEach(k=>delete QD[k]);
     apps.forEach(a=>{const kind=a.form_type==='artist'?'artist':'missionary', who=(a.organisation&&a.organisation.legal_name)||nameOf(a.users&&a.users.email);
