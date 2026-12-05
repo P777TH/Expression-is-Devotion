@@ -318,6 +318,49 @@ button.kpi:hover{box-shadow:4px 4px 0 var(--text);transform:translate(-2px,-2px)
 .val-n::before{content:counter(val,decimal-leading-zero);display:inline-grid;place-items:center;width:34px;height:34px;border-radius:10px;background:var(--pink);color:var(--white);font-weight:700;font-size:13px}
 .val-move{display:flex;flex-direction:column;gap:8px;align-items:center}
 .val-move .btn.s{min-width:44px;padding:4px 10px}
+/* Mission cards open the mission page */
+[data-go]{cursor:pointer}
+article.box[data-go]:hover{transform:translate(-2px,-2px);box-shadow:10px 10px 0 var(--text)}
+article.box[data-go]{transition:transform .12s,box-shadow .12s}
+.mstamp[data-go]:hover .lime-bg{outline:3px solid var(--pink);outline-offset:-3px}
+/* Artwork picture carousel */
+.car-wrap{position:relative;border:3px solid var(--text);border-radius:var(--r);overflow:hidden;box-shadow:8px 8px 0 var(--text);background:var(--grey)}
+.car{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;scroll-behavior:smooth}
+.car::-webkit-scrollbar{display:none}
+.car:focus-visible{outline:3px solid var(--blue);outline-offset:-6px}
+.car-slide{flex:0 0 100%;min-width:0;aspect-ratio:1/1;scroll-snap-align:start;background-size:cover;background-position:center}
+.car-btn{position:absolute;top:50%;transform:translateY(-50%);width:44px;height:44px;border:3px solid var(--text);border-radius:50%;background:var(--white);font-size:24px;font-weight:700;line-height:1;display:grid;place-items:center}
+.car-btn[disabled]{opacity:.3}
+.car-prev{left:10px}.car-next{right:10px}
+/* Story page: newspaper card below the pink card */
+.story-paper{margin-top:56px;max-width:1040px}
+.story-paper .media-row{display:grid;gap:10px;grid-template-columns:repeat(auto-fit,minmax(min(100%,150px),1fr));margin-top:10px}
+.story-paper .media-row img,.story-paper .media-row video{display:block;width:100%;aspect-ratio:4/3;object-fit:cover;border:3px solid var(--text);background:var(--text)}
+.story-paper .media-row audio{display:block;width:100%;grid-column:1/-1}
+.pv-web{background:var(--bg);padding:14px;border-width:3px}
+.pv-web .pvw-card{border:3px solid var(--text);padding:16px;transform:rotate(-1deg)}
+.pv-web .pvw-card h3{font-size:24px;margin-top:8px;line-height:1.15}
+.pv-web .pvw-card p{margin-top:8px}
+.pv-web .pvw-paper{background:var(--white);border:3px solid var(--text);box-shadow:5px 5px 0 var(--text);margin-top:20px}
+.pv-web .pvw-paper .mast{background:var(--yellow);border-bottom:3px solid var(--text);padding:12px 14px}
+.pv-web .pvw-paper .mast h4{font-size:20px;margin-top:4px}
+.pv-web .pvw-paper .body{padding:4px 14px 14px}
+.pv-web .pvw-media{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin-top:12px}
+.pv-web .pvw-media img,.pv-web .pvw-media video{width:100%;aspect-ratio:1;object-fit:cover;border:2px solid var(--text);display:block;background:var(--text)}
+.pv-web .pvw-media audio{grid-column:1/-1;width:100%}
+.pv-web .pvw-media .ph-s{aspect-ratio:1;border:2px dashed var(--text);display:grid;place-items:center;font-size:12px;text-align:center;padding:4px}
+.pv-web .pvw-pray{border-top:2px solid var(--text);padding:12px 14px;background:var(--bg)}
+.q-media{display:grid;grid-template-columns:repeat(auto-fill,minmax(110px,1fr));gap:8px;margin-top:6px}
+.q-media img,.q-media video{width:100%;aspect-ratio:1;object-fit:cover;border:2px solid var(--text);display:block;background:var(--text)}
+.q-media audio{grid-column:1/-1;width:100%}
+.story-paper .actions{display:flex;flex-wrap:wrap;gap:10px 14px;align-items:center;padding-top:6px}
+/* Invitations */
+.invite-link{display:flex;gap:8px;flex-wrap:wrap}
+.invite-link input{flex:1 1 260px;font-size:14px}
+.steps{counter-reset:st;list-style:none;padding:0;display:grid;gap:10px}
+.steps li{counter-increment:st;display:flex;gap:12px;align-items:flex-start}
+.steps li::before{content:counter(st);flex:none;display:grid;place-items:center;width:30px;height:30px;border-radius:50%;background:var(--pink);color:var(--white);font-weight:700;font-size:14px}
+.legal span{overflow-wrap:anywhere;min-width:0}
 /* Chips, tabs, tables */
 .chips{display:flex;gap:10px;overflow-x:auto;padding:4px 4px 10px;margin:0 -4px;scrollbar-width:thin}
 .chip{flex:none;border:2px solid var(--text);background:var(--white);font-size:15px;font-weight:700;padding:8px 14px;min-height:44px}
@@ -566,8 +609,11 @@ const MBG={clinic:'radial-gradient(circle at 32% 34%,#FFD400 0 13%,transparent 1
   school:'linear-gradient(#E5E5E5 0 38%,#232323 38% 46%,#FFD400 46%)',bread:'radial-gradient(circle at 50% 60%,#FFD400 0 22%,#232323 23%)',refuge:'radial-gradient(circle at 70% 68%,#FF0081 0 20%,transparent 21%),#1A66DE'};
 Object.values(MISSIONS).forEach(m=>{m.bg=MBG[m.id];m.photo=null;m.legal=m.id!=='bread';m.where='';m.follow='';m.web='';m.soc='';m.email='';});
 const loc=m=>m.legal?m.country:'Location withheld';
+(ART.find(a=>a.id==='dawn')||{}).imgs=['conic-gradient(from 200deg at 30% 60%,#FF0081,#FFD400,#1A66DE,#FF0081)','conic-gradient(from 20deg at 70% 40%,#1A66DE,#FFD400,#FF0081,#1A66DE)','linear-gradient(135deg,#232323,#FF0081)'];
+(ART.find(a=>a.id==='still')||{}).imgs=['radial-gradient(circle at 70% 30%,#FFD400 0 18%,transparent 19%),linear-gradient(160deg,#1A66DE,#232323)','radial-gradient(circle at 30% 70%,#FFD400 0 10%,transparent 11%),#1A66DE'];
 const BIDS={dawn:14,still:9,tongue:11,lamp:6,ripples:4,book:3,harvest:18,psalm:12};
 ART.forEach(a=>a.bids=BIDS[a.id]||0);
+(STORIES.find(x=>x.id==='first-birth')||{}).secs=[{l:'Gratitude',sub:'We give thanks',txt:'[What the team is grateful for.]'},{l:'Bible verses',sub:'A word for this season',txt:'[Bible verse] — [reference]'},{l:'Prayer request',sub:'Please pray with us',txt:'[Prayer request from the Clinic Light team.]'}];
 const SDATE={'first-birth':'2026-09-14','drilling':'2026-10-20','first-chapter':'2026-10-05'};
 STORIES.forEach(x=>x.date=SDATE[x.id]);
 STORIES.push(
@@ -663,7 +709,7 @@ const artCard=a=>`<article class="art-card">
 const artStamp=(a,i)=>`<div class="stamp ${i%2?'tilt-r':'tilt-l'}">
   <div class="stamp-in"><div class="art-media" style="box-shadow:none;border-width:2px"><a href="#auction-${a.id}" aria-label="${a.title}"><div class="ph" style="background:${a.bg};aspect-ratio:4/3"></div></a>${corner(a.m,'54%')}</div>
   <a href="#auction-${a.id}" style="display:flex;justify-content:space-between;gap:10px;margin-top:10px;font-size:15px;flex-wrap:wrap;text-decoration:none"><b>${a.title}</b><span>${eur(a.bid)} · <span data-left="${a.id}">${left(a)}</span></span></a></div></div>`;
-const mStamp=(m,i)=>`<article class="stamp mstamp ${i%2?'tilt-r':'tilt-l'}"><div class="stamp-in"><div class="lime-bg">
+const mStamp=(m,i)=>`<article class="stamp mstamp ${i%2?'tilt-r':'tilt-l'}" data-go="mission-${m.id}"><div class="stamp-in"><div class="lime-bg">
   <div class="stack">
     <div class="eyebrow">${loc(m)}</div>
     <h3><a href="#mission-${m.id}" style="text-decoration:none">${m.name}</a></h3>
@@ -713,7 +759,7 @@ V.home=()=>`
 </section>
 ${tear('up flip')}<section class="paper"><div class="wrap sec" style="padding-block:24px 32px">
   <div class="eyebrow">Chapter 3 · The missions</div><h2 class="h2" style="margin:10px 0 32px">Three places. Three milestones.</h2>
-  <div class="grid">${featuredMissions().map(m=>`<article class="box">${mPhoto(m,'16/10','border-width:0 0 3px')}<div class="pad"><div class="eyebrow">${loc(m)}</div><h3 class="h3" style="margin:4px 0">${m.name}</h3><p class="muted">${m.short}</p><div class="bar-p" style="margin:14px 0 6px" role="img" aria-label="${pct(m)}% funded"><i style="width:${pct(m)}%"></i></div><p class="muted" style="font-variant-numeric:tabular-nums">${eur(m.raised)} of ${eur(m.goal)} · milestone 1 of 3</p><a class="link" href="#mission-${m.id}">Mission page →</a></div></article>`).join('')}</div>
+  <div class="grid">${featuredMissions().map(m=>`<article class="box" data-go="mission-${m.id}">${mPhoto(m,'16/10','border-width:0 0 3px')}<div class="pad"><div class="eyebrow">${loc(m)}</div><h3 class="h3" style="margin:4px 0">${m.name}</h3><p class="muted">${m.short}</p><div class="bar-p" style="margin:14px 0 6px" role="img" aria-label="${pct(m)}% funded"><i style="width:${pct(m)}%"></i></div><p class="muted" style="font-variant-numeric:tabular-nums">${eur(m.raised)} of ${eur(m.goal)} · milestone 1 of 3</p><a class="link" href="#mission-${m.id}">Mission page →</a></div></article>`).join('')}</div>
   <div class="row-btns" style="justify-content:center;margin-top:36px"><a class="btn dark" href="#missions">See all missions</a></div>
   ${totalsRow()}
 </div></section>${tear('flip')}
@@ -834,6 +880,22 @@ V.auction=()=>`${pageHero('Auction · Advent Drop 2026','Collection of auctions'
 <div class="row-btns" style="justify-content:center;margin-top:40px"><a class="btn light" href="#gallery">Open the gallery</a><a class="btn light" href="#previous-drops">Previous drops</a></div></section>
 ${cloud('Current auctions',String(live().length),fmtN(STAT.helped())+' people helped')}`;
 
+// Pictures of an artwork: live photos, or sample pictures in the demo
+const artPics=a=>(a.imgs&&a.imgs.length)?a.imgs:[a.bg];
+// Dots follow the number of pictures, at most five
+const dotsFor=(n,i)=>{const k=Math.min(n,5),on=n<=5?i:Math.round(i*(k-1)/Math.max(1,n-1));return Array.from({length:k},(_,j)=>`<i class="${j===on?'on':''}"></i>`).join('');};
+function carousel(a){
+  const pics=artPics(a);
+  return `<div class="car-wrap"><div class="car" id="car" tabindex="0" aria-roledescription="carousel" aria-label="Pictures of ${esc(a.title)}">${pics.map((bg,i)=>`<div class="car-slide" style="background:${bg}" role="img" aria-label="${esc(a.title)}, picture ${i+1} of ${pics.length}"></div>`).join('')}</div>
+  ${pics.length>1?`<button class="car-btn car-prev" type="button" data-act="car-prev" aria-label="Previous picture" disabled>‹</button><button class="car-btn car-next" type="button" data-act="car-next" aria-label="Next picture">›</button>`:''}</div>
+  <div class="dots" id="car-dots" aria-hidden="true">${dotsFor(pics.length,0)}</div>`;
+}
+// A click anywhere on a mission card (not on its own links or buttons) opens the mission page
+document.addEventListener('click',e=>{const c=e.target.closest('[data-go]');if(!c||e.target.closest('a,button,input,select,textarea,label,summary'))return;if(String(getSelection&&getSelection()).trim())return;go(c.dataset.go);});
+function carSync(){const c=$('#car');if(!c)return;const n=c.children.length,i=Math.round(c.scrollLeft/Math.max(1,c.clientWidth));
+  const d=$('#car-dots');if(d)d.innerHTML=dotsFor(n,i);const pv=$('.car-prev'),nx=$('.car-next');if(pv)pv.disabled=i<=0;if(nx)nx.disabled=i>=n-1;}
+document.addEventListener('scroll',e=>{if(e.target&&e.target.id==='car')carSync();},true);
+document.addEventListener('keydown',e=>{if(e.target&&e.target.id==='car'&&(e.key==='ArrowRight'||e.key==='ArrowLeft')){e.preventDefault();e.target.scrollBy({left:(e.key==='ArrowRight'?1:-1)*e.target.clientWidth});}});
 function auctionDetail(a){
   const m=MISSIONS[a.m], ar=ARTISTS[a.artist], next=a.bid+5;
   const hist=[0,1,2,3,4].map(i=>`<div><span>[Bidder ${5-i}]</span><span>[dd/mm/yyyy hh:mm]</span><span>${eur(a.bid-i*20)}</span></div>`).join('');
@@ -841,8 +903,7 @@ function auctionDetail(a){
   return `${tear('up')}<section class="paper"><div class="wrap sec" style="padding-block:24px 48px">
   <div class="split">
     <div class="stack" style="gap:28px">
-      <div><div class="ph" style="background:${a.bg};aspect-ratio:1/1;box-shadow:8px 8px 0 var(--text)" role="img" aria-label="${a.title}, image 1 of 4"></div>
-        <div class="dots" aria-hidden="true"><i class="on"></i><i></i><i></i><i></i></div></div>
+      <div>${carousel(a)}</div>
       <h1 class="h1">${a.title}</h1>
     </div>
     <aside class="box pad bidbox" aria-label="Bidding">
@@ -1004,17 +1065,42 @@ V.stories=()=>`${pageHero('News','Stories and news','Testimonies from the field.
 </section>`;
 
 function storyDetail(s){
-  const liked=!!S.liked['s-'+s.id];
+  const liked=!!S.liked['s-'+s.id], m=MISSIONS[s.m]||{id:s.m,name:mName(s.m),short:'',goal:0,raised:0,legal:true};
+  const secs=(s.secs||[]).filter(x=>x.txt), pray=secs.filter(x=>/prayer/i.test(x.l)), other=secs.filter(x=>!/prayer/i.test(x.l));
+  const pp=pray.length?pray.map(x=>`<li>${esc(x.txt)}</li>`).join(''):PRAYER.filter(p=>p.src===s.m&&(NL_PRAYER.items.includes(p.id))).map(p=>`<li>${esc(p.text)}</li>`).join('');
+  const body=s.body||'[Full testimony text from the mission team.]';
+  const mrow=Array.isArray(s.media)?s.media.map(x=>mediaEl(x)).join(''):`${ph('[Photo]','4/3')}${ph('[Video · plays here]','4/3')}${ph('[Voice note · 1:24]','4/3')}`;
   return `<section class="wrap sec" style="padding-top:16px"><div class="stamp tilt-l" style="max-width:980px"><div class="stamp-in"><div class="pink-bg pad stack">
-  <div><span class="tag" style="margin:0">${s.type} · ${mName(s.m)}</span></div><h1 class="h1">${esc(s.title)}</h1><p class="h3" style="font-weight:400">“${esc(s.quote)}”</p>
-  <p>${status('done',s.milestone)}</p>
+  <div><span class="tag" style="margin:0">${s.type} · ${esc(mName(s.m))}</span></div><h1 class="h1">${esc(s.title)}</h1><p class="h3" style="font-weight:400">“${esc(s.quote)}”</p>
+  ${s.milestone?`<p>${status('done',s.milestone)}</p>`:''}
 </div></div></div>
-<div class="grid" style="margin-top:40px">${ph('[Photo]','4/3')}${ph('[Video · plays here]','4/3')}<div class="ph" style="aspect-ratio:4/3"><span>[Voice note · 1:24]</span></div></div>
-<p class="lead" style="margin-top:28px">[Full testimony text from the mission team.]</p>
-<div class="row-btns" style="margin-top:24px">
-  <button class="like" type="button" data-act="like-s" data-id="${s.id}" aria-pressed="${liked}" aria-label="Like this testimony"><svg width="28" height="28" fill="none" aria-hidden="true"><use href="#heart"></use></svg><span>${s.likes+(liked?1:0)}</span></button>
-  ${shareBtn()}<a class="btn s light" href="#">Share to Instagram</a><a class="btn s light" href="#">Facebook</a><a class="btn s light" href="#">TikTok</a>
-  <a class="btn s" href="#mission-${s.m}">Visit ${mName(s.m)}</a>
+<div class="paperfold story-paper">
+  <div class="mast"><div class="eyebrow">${esc(mName(s.m))} · ${s.type}</div><h2>From the field</h2><div class="issue"><span>${s.date?dmy(s.date):'[date]'}</span><span>${s.milestone?esc(s.milestone):'Shared by the mission team'}</span><span>Expression is Devotion</span></div></div>
+  <div class="cols">
+    <div class="stack">
+      <article><div class="eyebrow">${s.type}</div><h3>${esc(s.title)}</h3>
+        ${mrow?`<div class="media-row">${mrow}</div>`:''}
+        <p style="margin-top:12px">${esc(body).replace(/\n/g,'<br>')}</p></article>
+      ${other.filter(x=>x.txt!==s.body).map(x=>`<article><div class="eyebrow">${esc(x.l)}</div>${x.sub?`<h3>${esc(x.sub)}</h3>`:''}<p style="margin-top:6px">${/verse/i.test(x.l)?`<i>${esc(x.txt)}</i>`:esc(x.txt).replace(/\n/g,'<br>')}</p></article>`).join('')}
+      <div class="actions">
+        <button class="like" type="button" data-act="like-s" data-id="${s.id}" aria-pressed="${liked}" aria-label="Like this testimony"><svg width="28" height="28" fill="none" aria-hidden="true"><use href="#heart"></use></svg><span>${s.likes+(liked?1:0)}</span></button>
+        ${shareBtn()}<a class="btn s light" href="#">Instagram</a><a class="btn s light" href="#">Facebook</a><a class="btn s light" href="#">TikTok</a>
+      </div>
+    </div>
+    <div class="stack">
+      <article><div class="eyebrow">The mission</div><h3><a href="#mission-${m.id}">${esc(m.name)}</a></h3>${m.legal===false?'':`<p class="muted">${esc(loc(m))}</p>`}<p style="margin-top:6px;font-size:16px">${esc(m.short||'')}</p>
+        ${m.goal?`<div class="bar-p" style="margin-top:10px"><i style="width:${pct(m)}%"></i></div><p class="muted" style="margin-top:4px">${pct(m)}% funded · ${eur(m.raised)} of ${eur(m.goal)}</p>`:''}
+        <a class="link" href="#mission-${m.id}">Visit ${esc(m.name)} →</a></article>
+      <article><div class="eyebrow">Prayer points</div><ul style="padding-left:20px;margin-top:8px">${pp||'<li>[Prayer point]</li>'}</ul></article>
+      <form data-form="nl" class="stack" style="gap:12px" novalidate>
+        <h3>Follow the story</h3>
+        <label class="f" for="nl-email">Email address<input id="nl-email" type="email" placeholder="you@example.com" autocomplete="email"></label>
+        <label class="check" for="nl-ok"><input id="nl-ok" type="checkbox">I agree to receive the newsletter and can switch it off at any time.</label>
+        <p class="err" id="nl-err" hidden></p>
+        <button class="btn" type="submit" style="align-self:flex-start">Subscribe</button>
+      </form>
+    </div>
+  </div>
 </div></section>`;
 }
 
@@ -1194,11 +1280,12 @@ const TSEC=[
  ['highlight','Highlighted testimony','A story to share','The one story you want people to remember.',false,'photo'],
  ['birthday','Birthday message','Happy birthday','Your birthday wishes.',false,'bday']
 ];
-const TFMT=[['newsletter','Newsletter','Email to the mailing list'],['message','Communication message','Short message, email or app'],['ig-post','Instagram post','Square image + caption'],['ig-reel','Instagram reel','Vertical video'],['fb-post','Facebook post','Image + text'],['tiktok','TikTok post','Vertical video']];
+const TFMT=[['newsletter','Newsletter','Email to the mailing list'],['message','Communication message','Short message, email or app'],['ig-post','Instagram post','Square image + caption'],['ig-reel','Instagram reel','Vertical video'],['fb-post','Facebook post','Image + text'],['tiktok','TikTok post','Vertical video'],['website','Website testimony','A page under The fruit on the website. Nothing is emailed or posted']];
+const FMT_DB={newsletter:'newsletter',message:'communication_message','ig-post':'instagram_post','ig-reel':'instagram_reel','fb-post':'facebook_post',tiktok:'tiktok_post',website:'website'};
 function tBuilder(){
  const extra=(k,x)=>x==='ref'?`<label class="f">Reference<input type="text" data-tf="${k}-x" placeholder="e.g. Psalm 126:5–6"></label>`
   :x==='author'?`<label class="f">Who said it<input type="text" data-tf="${k}-x" placeholder="Name, role"></label>`
-  :x==='photo'?`<label class="f">Photo for this story <span class="hint">(optional)</span><input type="file" accept="image/*"></label>`
+  :x==='photo'?`<label class="f">Photo for this story <span class="hint">(optional)</span><input type="file" accept="image/*" id="te-hp"></label>`
   :x==='bday'?`<label class="f">Whose birthday<input type="text" data-tf="${k}-x" placeholder="Name"></label>`:'';
  return `<div class="tb">
  <form class="stack" data-form="testimony" novalidate style="gap:24px">
@@ -1246,7 +1333,8 @@ function tBuilder(){
    <div class="two"><label class="f" for="te-i">Photos<input id="te-i" type="file" accept="image/*" multiple></label><label class="f" for="te-v">Video <span class="hint" id="te-v-h"></span><input id="te-v" type="file" accept="video/*"></label></div>
    <label class="f" for="te-a">Voice recording<input id="te-a" type="file" accept="audio/*"></label>
    <label class="check" for="te-ms"><input id="te-ms" type="checkbox">This is evidence for milestone 2 (requests release of tranche 2)</label>
-   <label class="check" for="te-web"><input id="te-web" type="checkbox" checked>Also publish on the website, under The fruit (stories and news)</label>
+   <label class="check" for="te-web" id="te-web-row"><input id="te-web" type="checkbox" checked>Also publish on the website, under The fruit (stories and news)</label>
+   <p class="hint" id="te-web-note" hidden>Photos, the video and the voice recording are shown on the fruit page, in this order.</p>
   </fieldset>
 
   <p class="err" id="te-err" hidden></p>
@@ -1454,11 +1542,64 @@ const me=()=>ADMINS[S.adminAs||0];
 const canSee=k=>!TABPERM[k]||me().p.super||!!me().p[TABPERM[k]];
 const roleLabel=()=>me().role!=='custom'?ROLES.find(r=>r[0]===me().role)[1]:'Custom · '+(PERMS.filter(([k])=>me().p[k]).map(x=>x[1]).join(', ')||'no permissions yet');
 function admTabs(list){const l=list.filter(([k])=>canSee(k));if(!l.some(([k])=>k===S.tab.adm))S.tab.adm=l[0][0];return l;}
+/* ---------- Invitations for new administrators ---------- */
+const INVITES=[{id:'i1',email:'finance@example.org',name:'[Name]',role:'finance',created:'[dd/mm/yyyy]',expires:'[dd/mm/yyyy]',state:'open'}];
+const roleName=k=>(ROLES.find(r=>r[0]===k)||[k,k])[1];
+const invState={open:['wait','Invited'],used:['done','Accepted'],expired:['sold','Expired'],withdrawn:['no','Withdrawn']};
+const invRow=x=>`<tr><td>${esc(x.name||'—')}</td><td>${esc(x.email)}</td><td>${roleName(x.role)}</td><td style="white-space:nowrap">${x.created}</td><td style="white-space:nowrap">${x.expires}</td><td>${status(...(invState[x.state]||invState.open))}</td><td>${x.state==='open'?`<button class="link" type="button" data-act="inv-revoke" data-id="${x.id}">Withdraw</button>`:x.state==='used'?'':`<button class="link" type="button" data-act="inv-again" data-id="${x.id}">Invite again</button>`}</td></tr>`;
+const inviteLink=tok=>location.href.split('#')[0]+'#invite-'+tok;
+function inviteDialog(inv,tok){
+  const link=inviteLink(tok), first=(inv.name||'').split(' ')[0]||'there';
+  const msg=`Hello ${first},\n\nYou are invited to join the Expression is Devotion team as ${roleName(inv.role)}. Open this personal link to choose your password and set up two-step login:\n${link}\n\nThe link works once and expires in 7 days.`;
+  dialog(`<form method="dialog"><button class="x" type="button" data-close aria-label="Close">×</button>
+    <div class="eyebrow">Invitation created</div><h3 class="h3" id="dlg-title">Send this link to ${esc(inv.name||inv.email)}</h3>
+    <p class="muted">For now the site does not email it for you. Copy the link or the message and send it yourself. This is the only time the link is shown: if it gets lost, create a new invitation.</p>
+    <label class="f" for="inv-link">Personal link<span class="invite-link"><input id="inv-link" type="text" readonly value="${esc(link)}"><button class="btn s" type="button" data-act="copy" data-from="inv-link">Copy link</button></span></label>
+    <label class="f" for="inv-msg">Message you can send<textarea id="inv-msg" readonly style="min-height:150px">${esc(msg)}</textarea></label>
+    <div class="row-btns"><button class="btn s light" type="button" data-act="copy" data-from="inv-msg">Copy message</button><button class="link" type="button" data-close>Done</button></div>
+  </form>`);
+}
+function inviteView(tok){
+  if(!S.inv||S.inv.tok!==tok){
+    S.inv={tok,loading:true,mode:'new'};
+    (async()=>{let info=null;
+      try{ if(LIVE.sbc){const r=await rpc('admin_invite_check',{p_token:tok});info=r&&r[0]?{email:r[0].email,name:r[0].full_name||'',role:r[0].role,state:r[0].state}:null;}
+           else{const x=INVITES.find(i=>i.token===tok);info=x?{email:x.email,name:x.name,role:x.role,state:x.state}:null;} }catch(_){info=null;}
+      S.inv={tok,info,mode:'new'}; if(location.hash==='#invite-'+tok) render();})();
+  }
+  const I=S.inv;
+  if(I.loading) return `${pageHero('Invitation','Checking your invitation…','')}`;
+  const bad={withdrawn:'This invitation was withdrawn.',used:'This invitation has already been used. If it was you, simply log in.',expired:'This invitation has expired.'};
+  if(!I.info||I.info.state!=='open') return `${pageHero('Invitation',I.info?bad[I.info.state]:'This invitation link is not valid.','Ask the person who invited you for a new link.')}<section class="wrap sec" style="padding-top:20px"><div class="row-btns"><a class="btn" href="#signin">Log in</a><a class="link" href="#contact">Contact us</a></div></section>`;
+  const nw=I.mode!=='login';
+  return `${pageHero('Invitation',`Join the team as ${roleName(I.info.role)}`,`Hello${I.info.name?' '+esc(I.info.name):''}. You have been invited to help run Expression is Devotion. It takes three short steps.`)}
+<section class="wrap sec" style="padding-top:20px"><div class="split">
+  <form class="box pad stack" data-form="invite-accept" novalidate style="gap:14px">
+    <div class="row-btns" role="group" aria-label="Account"><button class="chip" type="button" data-act="inv-mode" data-m="new" aria-pressed="${nw}">I'm new here</button><button class="chip" type="button" data-act="inv-mode" data-m="login" aria-pressed="${!nw}">I already have an account</button></div>
+    <label class="f" for="iv-e">Email address<input id="iv-e" type="email" value="${esc(I.info.email)}" readonly></label>
+    <label class="f" for="iv-p">${nw?'Choose a password':'Your password'}<input id="iv-p" type="password" autocomplete="${nw?'new-password':'current-password'}"></label>
+    ${nw?`<label class="f" for="iv-p2">Repeat the password<input id="iv-p2" type="password" autocomplete="new-password"></label><p class="hint">At least 8 characters.</p>`:''}
+    <p class="err" id="iv-err" hidden></p>
+    <button class="btn" type="submit" style="align-self:flex-start">${nw?'Create account and accept':'Log in and accept'}</button>
+  </form>
+  <aside class="side-note stack"><b>What happens next</b><ol class="steps"><li>${nw?'Choose your password.':'Log in with your password.'}</li><li>Set up two-step login: scan a QR code with an authenticator app (for example Google Authenticator or Microsoft Authenticator) and enter the 6-digit code.</li><li>You land in the admin portal with the ${roleName(I.info.role)} role.</li></ol><p class="muted">This link works once and only for ${esc(I.info.email)}.</p></aside>
+</div></section>`;
+}
 function usersTab(){
   return `<p class="muted" style="margin-bottom:12px">Only a super-admin assigns roles and permissions. Choosing a <b>role</b> ticks the permissions that belong to it; changing a tick by hand makes the role <b>Custom</b>. Each tick opens that tab in the admin portal for that person. <b>Content</b> covers Website content, Testimonies, Prayer points and Our values. <b>Site rules</b> and <b>Audit log</b> control who can see those tabs. <b>Super-admin</b> includes everything, and every change here is written to the audit log.</p>
   <div class="tbl"><table class="perm-tbl" style="min-width:1000px"><thead><tr><th>Administrator</th><th>Role</th>${PERMS.map(([k,l])=>`<th class="${['rules','super'].includes(k)?'grp':''}">${l}</th>`).join('')}<th>Two-step</th></tr></thead><tbody>
   ${ADMINS.map((a,i)=>`<tr><td><b>${a.n}</b></td><td><select data-role-ai="${i}" aria-label="Role of ${a.n}" style="min-height:40px;padding:4px 8px;width:auto" ${i===0?'disabled':''}>${ROLES.map(([k,l])=>`<option value="${k}" ${a.role===k?'selected':''}>${l}</option>`).join('')}</select></td>${PERMS.map(([k,l])=>`<td class="${['rules','super'].includes(k)?'grp':''}"><label class="check" style="justify-content:center"><input type="checkbox" data-perm="${k}" data-ai="${i}" ${a.p[k]?'checked':''} ${(a.p.super&&k!=='super')||(i===0&&k==='super')?'disabled':''} aria-label="${a.n}: ${l}"></label></td>`).join('')}<td>${status('done','On')}</td></tr>`).join('')}
   </tbody></table></div>
+  <h3 class="h3" style="margin-top:32px">Invite an administrator</h3>
+  <form class="box pad stack" data-form="invite-admin" novalidate style="gap:14px;max-width:760px;margin-top:12px">
+    <div class="two"><label class="f" for="ia-n">Name<input id="ia-n" type="text" autocomplete="off"></label><label class="f" for="ia-e">Email address<input id="ia-e" type="email" autocomplete="off"></label></div>
+    <label class="f" for="ia-r">Role<select id="ia-r">${ROLES.filter(r=>r[0]!=='custom').map(([k,l])=>`<option value="${k}" ${k==='content'?'selected':''}>${l}</option>`).join('')}</select></label>
+    <ol class="steps hint"><li>You create a personal link and send it to them.</li><li>They open it, choose their own password (or log in, if they already have an account with that email address) and set up two-step login with an authenticator app.</li><li>They appear in the table above with this role. Everything is written to the audit log.</li></ol>
+    <p class="err" id="ia-err" hidden></p>
+    <button class="btn" type="submit" style="align-self:flex-start">Create invitation link</button>
+  </form>
+  <h3 class="h3" style="margin-top:32px">Invitations</h3>
+  ${INVITES.length?`<div class="tbl" style="margin-top:12px"><table><thead><tr><th>Name</th><th>Email</th><th>Role</th><th>Created</th><th>Expires</th><th>Status</th><th></th></tr></thead><tbody>${INVITES.map(invRow).join('')}</tbody></table></div><p class="hint" style="margin-top:8px">A link works once and expires after 7 days. A new invitation to the same email address replaces the old link.</p>`:'<p class="muted" style="margin-top:8px">No invitations yet.</p>'}
   <p class="hint" style="margin-top:10px">There must always be at least one super-admin, so the first one can't be unticked here. Use "Signed in as" above to check what each administrator sees.</p>`;
 }
 /* Audit log with who / role filters */
@@ -1501,7 +1642,7 @@ function openItem(id){
   const dl=rows=>`<dl class="detail">${rows.map(([a,b])=>`<dt>${a}</dt><dd>${b}</dd>`).join('')}</dl>`;
   let body='';
   if(kind==='testimony'){const t=item.det||(d.det)||{};
-    body=dl([['Format',t.fmt||'—'],['Receivers',t.to||'—'],['Main title',item.story?esc(item.story.title):item.t],['Short quote for the website',t.quote?esc(t.quote):'<span class="muted">None</span>'],['Publish on the website',t.web?'Yes, under The fruit':'No'],['Milestone evidence',t.ms?'Yes · requests release of tranche 2':'No']])
+    body=dl([['Format',t.fmt||'—'],['Receivers',t.to||'—'],['Main title',item.story?esc(item.story.title):item.t],['Short quote for the website',t.quote?esc(t.quote):'<span class="muted">None</span>'],['Publish on the website',t.web?'Yes, under The fruit':'No'],['Milestone evidence',t.ms?'Yes · requests release of tranche 2':'No'],['Photos, video, voice',(t.media&&t.media.length)?`<div class="q-media">${t.media.map(m=>mediaEl(m)).join('')}</div>`:'<span class="muted">None</span>']])
       +`<h4 class="eyebrow" style="margin-top:6px">Sections</h4><div class="stack" style="gap:8px">${(t.secs||[]).filter(x=>x.txt).map(x=>`<div class="sec-block"><h4>${x.l}</h4>${x.sub?`<b>${esc(x.sub)}</b><br>`:''}${x.x?`<i>${esc(x.x)}</i><br>`:''}${esc(x.txt).replace(/\n/g,'<br>')}</div>`).join('')||'<p class="muted">No section text.</p>'}</div>`;
   } else if(item.upd){const u=item.upd;body=dl([['Mission',MISSIONS[item.mid].name],['Evangelism legal',u.legal?'Yes':'<b>No</b> · location, names and faces must not be shown'],['Short description',esc(u.short)],['Our battle ground',esc(u.battle)],['The resolution we minister',esc(u.resolution)],['Where do we do this?',(u.where?esc(u.where):'<span class="muted">Empty</span>')+(u.legal?'':' <b>· admins only, not shown</b>')],['How people can follow, what will be shared',u.follow?esc(u.follow):'<span class="muted">Empty</span>'],['Website, socials, email',[u.web,u.soc,u.email].filter(Boolean).map(esc).join(' · ')||'<span class="muted">Empty</span>'],['Main photo',u.photo?`<img src="${u.photo}" alt="" style="max-width:220px;border:2px solid var(--text)">`:'Unchanged']]);}
   else body=dl(d.f||[['Details',item.s]]);
@@ -1624,6 +1765,7 @@ function resolve(h){
   if((mm=h.match(/^mission-(.+)$/))&&MISSIONS[mm[1]]) return ['missions',()=>missionDetail(MISSIONS[mm[1]]),MISSIONS[mm[1]].name];
   if((mm=h.match(/^artist-(.+)$/))&&ARTISTS[mm[1]]) return ['',()=>artistDetail(ARTISTS[mm[1]]),ARTISTS[mm[1]].name];
   if((mm=h.match(/^story-(.+)$/))&&STORIES.find(s=>s.id===mm[1])) {const s=STORIES.find(x=>x.id===mm[1]);return ['',()=>storyDetail(s),s.title];}
+  if((mm=h.match(/^invite-([0-9a-f]{16,})$/))) return ['',()=>inviteView(mm[1]),'Invitation'];
   if(h==='supporter') return ['join',V.join,'Join in'];
   if(V[h]) return [h,V[h],h.replace(/-/g,' ')];
   return ['',V.notfound,'Not found'];
@@ -1671,6 +1813,7 @@ document.addEventListener('scroll',e=>{if(e.target.classList&&e.target.classList
 addEventListener('resize',()=>tabsSync());
 document.addEventListener('click',e=>{requestAnimationFrame(tabsSync);const tr=e.target.closest('.tabs-track');if(!tr)return;const t=tr.previousElementSibling.querySelector('.tabs');const x=(e.clientX-tr.getBoundingClientRect().left)/tr.clientWidth;t.scrollTo({left:x*(t.scrollWidth-t.clientWidth),behavior:'smooth'});});
 function after(h){
+  carSync();
   requestAnimationFrame(tabsSync);
   if(h==='home') homeSpy();
   if(h==='admin') siteToggle();
@@ -1748,6 +1891,12 @@ document.addEventListener('click',async e=>{
     case 'pp-add':{const tx=$('#pp-new').value.trim();if(!tx){toast('Write the prayer point first.');break;}const p={id:'p'+Date.now(),src:'exd',text:tx,from:'Content manager · '+new Date().toISOString().slice(0,10),inNl:true};PRAYER.push(p);$('#pp-list').insertAdjacentHTML('beforeend',ppRow(p));$('#pp-new').value='';toast('Added. Publish to put it in the newsletter.');break;}
     case 'pp-del':{const row=t.closest('[data-pp]');const i=PRAYER.findIndex(p=>p.id===row.dataset.pp);if(i>-1)PRAYER.splice(i,1);row.remove();break;}
     case 'tabs-l':case 'tabs-r':{const tb=t.parentElement.querySelector('.tabs');tb.scrollBy({left:(t.dataset.act==='tabs-l'?-1:1)*tb.clientWidth*0.7,behavior:'smooth'});break;}
+    case 'car-prev':case 'car-next':{const c=$('#car');if(c)c.scrollBy({left:(t.dataset.act==='car-next'?1:-1)*c.clientWidth});break;}
+    case 'copy':{const el=$('#'+t.dataset.from);if(!el)break;el.select();const done=()=>{const o=t.textContent;t.textContent='Copied ✓';setTimeout(()=>t.textContent=o,1600);};(navigator.clipboard?navigator.clipboard.writeText(el.value):Promise.reject()).then(done).catch(()=>{try{document.execCommand('copy');done();}catch(_){toast('Select the text and copy it yourself.');}});break;}
+    case 'inv-mode':S.inv.mode=t.dataset.m;render();break;
+    case 'inv-again':{const x=INVITES.find(i=>i.id===t.dataset.id);if(!x)break;$('#ia-n').value=x.name==='[Name]'?'':(x.name||'');$('#ia-e').value=x.email;$('#ia-r').value=x.role;$('#ia-n').focus();break;}
+    case 'inv-revoke':{const x=INVITES.find(i=>i.id===t.dataset.id);if(!x)break;
+      (async()=>{try{if(LIVE.admin){await rpc('admin_invite_revoke',{p_id:x.id});await LIVE.loadInvites();}else{x.state='withdrawn';audit('Withdrew administrator invitation',x.email);}if(S.inv&&x.token===S.inv.tok)S.inv=null;toast('Invitation withdrawn. The link no longer works.');go('admin');}catch(e2){toast(e2.message);}})();break;}
     case 'back':if(depth>0){backing=true;history.back();}else go('home');break;
     case 'top':window.scrollTo({top:0,behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'});break;
     case 'req-quote':toast(`Request sent to ${mName(t.dataset.m)}. It shows under Requests in their portal.`);audit('Asked for a short quote',t.dataset.t);break;
@@ -1794,8 +1943,11 @@ function tData(){
  const fmt=(f.querySelector('[name="te-fmt"]:checked')||{}).value||'newsletter';
  const groups=$$('#te-rcv-sel .chip[aria-pressed="true"]').map(b=>b.dataset.g), gkeys=$$('#te-rcv-sel .chip[aria-pressed="true"]').map(b=>b.dataset.ck);
  const people=($('#te-rcv-x')||{}).value?.split(/\n/).map(x=>x.trim()).filter(Boolean)||[];
- const secs=TSEC.filter(([k])=>f.querySelector(`[data-tsec-on="${k}"]`).checked).map(([k,l,,,,x])=>({k,l,sub:q(k+'-sub').trim(),txt:q(k+'-txt').trim(),x:q(k+'-x').trim(),kind:x}));
- return {f,rcv,fmt,groups,gkeys,people,secs,title:($('#te-t')||{}).value?.trim()||'',video:($('#te-v')||{}).files?.length||0};
+ const secs=TSEC.filter(([k])=>f.querySelector(`[data-tsec-on="${k}"]`).checked).map(([k,l,,,,x])=>({k,l:k==='news'&&fmt==='website'?'Main story':l,sub:q(k+'-sub').trim(),txt:q(k+'-txt').trim(),x:q(k+'-x').trim(),kind:x}));
+ const fl=id=>[...((($('#'+id)||{}).files)||[])];
+ const files=[...fl('te-i').map(x=>['image',x]),...fl('te-hp').slice(0,1).map(x=>['image',x]),...fl('te-v').slice(0,1).map(x=>['video',x]),...fl('te-a').slice(0,1).map(x=>['audio',x])];
+ const main=(secs.find(x=>x.k==='news'&&x.txt)||secs.find(x=>x.k!=='prayer'&&x.txt)||{}).txt||'';
+ return {f,rcv,fmt,groups,gkeys,people,secs,files,main,title:($('#te-t')||{}).value?.trim()||'',video:($('#te-v')||{}).files?.length||0};
 }
 function secHTML(s,short){
  const head=s.sub?`<div class="pv-sub">${esc(s.sub)}</div>`:'';
@@ -1808,6 +1960,15 @@ function secHTML(s,short){
  return `<div>${lab}${head}<div>${body}</div></div>`;
 }
 function capText(d){return [d.title,...d.secs.map(s=>[s.sub,s.txt,s.x].filter(Boolean).join('\n'))].filter(Boolean).join('\n\n');}
+/* Media shown on the fruit page. Only blob: (just picked) and https: addresses are used. */
+const _blob=new WeakMap();
+const blobUrl=f=>{if(!_blob.has(f))_blob.set(f,URL.createObjectURL(f));return _blob.get(f);};
+const safeSrc=u=>/^(https:|blob:)/i.test(String(u||''))?esc(u):'';
+function mediaEl(m,cls){const u=safeSrc(m.url);if(!u)return '';
+  if(m.kind==='video') return `<video src="${u}" controls preload="metadata" playsinline></video>`;
+  if(m.kind==='audio') return `<audio src="${u}" controls preload="none"></audio>`;
+  return `<img src="${u}" alt="${esc(m.alt||'Photo from the mission team')}" loading="lazy">`;}
+const mediaFromFiles=files=>files.map(([kind,f])=>({kind,url:blobUrl(f)}));
 function tPreview(){
  const d=tData(); if(!d) return;
  const title=d.title?esc(d.title):'<span class="empty">[Main title]</span>';
@@ -1822,15 +1983,30 @@ function tPreview(){
  if(d.fmt==='newsletter') h=`<div class="pv pv-news"><div class="mast"><div class="eyebrow">Clinic Light · The fruit</div><h3>${title}</h3></div><div class="body">${secs}</div><div class="foot">You receive this because you follow Clinic Light. <u>Unsubscribe</u></div></div>`;
  else if(d.fmt==='message') h=`<div class="pv pv-msg"><div class="bub"><b style="font-size:17px">${title}</b>${secs}</div><p class="hint" style="margin-top:8px">From Clinic Light · now</p></div>`;
  else if(vert) h=`<div class="pv pv-social pv-vert"><div class="media"><div class="play"><i><svg width="22" height="22" viewBox="0 0 24 24" fill="#fff" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg></i></div><div class="side"><span><i></i>Like</span><span><i></i>Share</span></div><h3>${title}</h3><p>${d.secs[0]&&d.secs[0].txt?esc(d.secs[0].txt.slice(0,90))+(d.secs[0].txt.length>90?'…':''):'[First lines of the caption]'}</p></div></div>${d.video?'':'<p class="pv-note"><b>Add a video</b> under Media and milestone. This format is video only.</p>'}`;
+ else if(d.fmt==='website'){
+   const mn=(MISSIONS[(LIVE.myMission&&MISSIONS[LIVE.myMission])?LIVE.myMission:'clinic']||{}).name||'Clinic Light';
+   const q=$('#te-q').value.trim(), ms=$('#te-ms').checked, typ='Testimony';
+   const media=mediaFromFiles(d.files);
+   const others=d.secs.filter(x=>x.k!=='prayer'&&x.txt&&x.txt!==d.main), pr=d.secs.find(x=>x.k==='prayer'&&x.txt);
+   h=`<div class="pv pv-web"><div class="pink-bg pvw-card"><span class="tag" style="margin:0">${typ} · ${esc(mn)}</span><h3>${title}</h3><p>${q?'“'+esc(q)+'”':d.main?'“'+esc(d.main.slice(0,139))+(d.main.length>139?'…':'')+'”':'<span class="empty">[Short quote]</span>'}</p>${ms?`<p>${status('done','Evidence for tranche 2 · under review')}</p>`:''}</div>
+   <div class="pvw-paper"><div class="mast"><div class="eyebrow">${esc(mn)} · ${typ}</div><h4>From the field</h4></div><div class="body">
+   <div class="pvw-media">${media.length?media.map(m=>mediaEl(m)).join(''):'<div class="ph-s">[Photo]</div><div class="ph-s">[Video]</div><div class="ph-s">[Voice note]</div>'}</div>
+   <div style="margin-top:12px">${d.main?esc(d.main).replace(/\n/g,'<br>'):'<span class="empty">[Main story text]</span>'}</div>
+   ${others.map(x=>secHTML(x)).join('')}</div>
+   <div class="pvw-pray"><div class="eyebrow">Prayer points</div><div style="margin-top:4px">${pr?esc(pr.txt).replace(/\n/g,'<br>'):'<span class="empty">[From the Prayer request section]</span>'}</div></div></div></div>`;
+ }
  else h=`<div class="pv pv-social ${d.fmt==='fb-post'?'pv-fb':''}"><div class="who"><i></i>clinic.light${d.fmt==='fb-post'?' · Expression is Devotion':''}</div><div class="media"><h3>${title}</h3></div><div class="cap">${secsShort||'<span class="empty">[Caption]</span>'}</div></div>`;
  $('#pv').innerHTML=h+count;
  const social=['ig-post','ig-reel','fb-post','tiktok'].includes(d.fmt);
- $('#te-rcv-fs').hidden=social;
+ const web=d.fmt==='website';
+ $('#te-rcv-fs').hidden=social||web;
+ $('#te-web-row').hidden=web; $('#te-web-note').hidden=!web;
+ {const b=$('[data-sec="news"] .tsec-head b'); if(b) b.textContent=web?'Main story':'Newsletter';}
  const qc=$('#te-q-c'); if(qc) qc.textContent=$('#te-q').value.length+' / 140 characters';
  $('#te-rcv-sel').hidden=d.rcv!=='select';
  $$('[data-form="testimony"] fieldset[data-step]').filter(x=>!x.hidden).forEach((x,i)=>{const n=x.querySelector('b.n');if(n)n.textContent=i+1;});
  const ch={'ig-post':'Instagram','ig-reel':'Instagram','fb-post':'Facebook','tiktok':'TikTok'}[d.fmt];
- $('#pv-to').innerHTML=social?`Posts publicly on <b>${ch}</b> after an administrator approves it. No receiver list needed.`:!d.rcv?'<b>Receivers not chosen yet.</b>':d.rcv==='all'?`Goes to <b>everyone on the mailing list</b> (${confirmed().length} people).`:(()=>{const reach=new Set(FOLLOWERS.filter(x=>x.ok&&x.circles.some(c=>d.gkeys.includes(c))).map(x=>x.email));d.people.forEach(x=>reach.add(x));return reach.size?`Goes to <b>${reach.size} ${reach.size===1?'person':'people'}</b>${d.groups.length?' in '+esc(d.groups.join(', ')):''}${d.people.length?(d.groups.length?', plus ':' ')+d.people.length+' added by hand':''}. People in more than one circle get it once.`:'<b>No receivers chosen yet.</b>';})();
+ $('#pv-to').innerHTML=web?'Shown as a page under <b>The fruit</b> on the website after an administrator approves it. Nothing is emailed or posted.':social?`Posts publicly on <b>${ch}</b> after an administrator approves it. No receiver list needed.`:!d.rcv?'<b>Receivers not chosen yet.</b>':d.rcv==='all'?`Goes to <b>everyone on the mailing list</b> (${confirmed().length} people).`:(()=>{const reach=new Set(FOLLOWERS.filter(x=>x.ok&&x.circles.some(c=>d.gkeys.includes(c))).map(x=>x.email));d.people.forEach(x=>reach.add(x));return reach.size?`Goes to <b>${reach.size} ${reach.size===1?'person':'people'}</b>${d.groups.length?' in '+esc(d.groups.join(', ')):''}${d.people.length?(d.groups.length?', plus ':' ')+d.people.length+' added by hand':''}. People in more than one circle get it once.`:'<b>No receivers chosen yet.</b>';})();
  $$('.tsec').forEach(el=>el.classList.toggle('on',el.querySelector('[data-tsec-on]').checked));
 }
 document.addEventListener('input',e=>{ if(e.target.closest('[data-form="testimony"]')) tPreview(); });
@@ -1908,7 +2084,7 @@ document.addEventListener('submit',e=>{
     case 'code':{if(!/^\d{6}$/.test(v('code'))){err('code-err','Enter the 6 digits from your authenticator app.');break;}if(LIVE.sbc){LIVE.verifyCode(v('code'));break;}S.role='admin';go('admin');break;}
     case 'add-art':{if(!v('na-t').trim()){err('na-err','Give the artwork a title.');break;}err('na-err');$('#aw-rows').insertAdjacentHTML('beforeend',`<tr><td>${v('na-t').replace(/[<>&]/g,'')}</td><td>${mName(v('na-m'))}</td><td>${status('wait','Awaiting approval')}</td><td class="num">—</td><td></td></tr>`);f.reset();toast('Sent for approval');$('.tab[data-tab="art"][data-k="works"]').click();break;}
     case 'testimony':{const d=tData();
-      const soc=['ig-post','ig-reel','fb-post','tiktok'].includes(d.fmt);
+      const soc=['ig-post','ig-reel','fb-post','tiktok','website'].includes(d.fmt);
       if(!soc&&!d.rcv){err('te-err','Choose who receives this message.');break;}
       if(!soc&&d.rcv==='select'&&!d.groups.length&&!d.people.length){err('te-err','Pick at least one group or person to receive this.');break;}
       if(!d.title){err('te-err','Give the message a main title.');break;}
@@ -1916,9 +2092,18 @@ document.addEventListener('submit',e=>{
       if((d.fmt==='ig-reel'||d.fmt==='tiktok')&&!d.video){err('te-err','This format needs a video. Add one under Media and milestone.');break;}
       err('te-err');
       const today=new Date().toISOString().slice(0,10), q=$('#te-q').value.trim(), first=(d.secs.find(x=>x.txt)||{}).txt||'';
-      const typ=d.secs.some(x=>x.k==='highlight')?'Testimony':'Mission update';
-      const story=$('#te-web').checked?{id:'s'+Date.now(),m:'clinic',type:typ,title:d.title,quote:q||(first.length>140?first.slice(0,139)+'…':first),milestone:$('#te-ms').checked?'Evidence for tranche 2 · under review':'Update',likes:0,date:today}:null;
-      Q.testimony.push({id:'q'+Date.now(),t:`${esc(d.title)} · Clinic Light`,s:`${typ} · ${TFMT.find(x=>x[0]===d.fmt)[1]} · sent just now${story?' · also for the website':''}`,story,det:{fmt:TFMT.find(x=>x[0]===d.fmt)[1],to:['ig-post','ig-reel','fb-post','tiktok'].includes(d.fmt)?'Posted publicly, no receiver list':d.rcv==='all'?`Everyone on the mailing list (${confirmed().length} people)`:`Selected: ${[...d.groups,...d.people].join(', ')}`,secs:d.secs.map(x=>({l:x.l,sub:x.sub,txt:x.txt,x:x.x})),quote:q,ms:$('#te-ms').checked,web:!!story}});
+      const typ=d.fmt==='website'||d.secs.some(x=>x.k==='highlight')?'Testimony':'Mission update';
+      const webOn=d.fmt==='website'||$('#te-web').checked, msOn=$('#te-ms').checked;
+      if(LIVE.on&&LIVE.myMission&&LIVE.me&&LIVE.me.role==='missionary'){
+        const btn=f.querySelector('button[type="submit"]'); if(btn){btn.disabled=true;btn.textContent=d.files.length?'Uploading…':'Sending…';}
+        LIVE.submitTestimony(d,{quote:q,web:webOn,ms:msOn}).then(()=>{f.reset();$$('#te-rcv-sel .chip').forEach(b=>b.setAttribute('aria-pressed','false'));tPreview();toast('Sent for approval. An administrator checks it before anything is sent or shown.');})
+          .catch(e=>{console.error(e);err('te-err',sbErr(e));})
+          .finally(()=>{if(btn){btn.disabled=false;btn.textContent='Send for approval';}});
+        break;
+      }
+      const media=mediaFromFiles(d.files);
+      const story=webOn?{id:'s'+Date.now(),m:'clinic',type:typ,title:d.title,quote:q||(first.length>140?first.slice(0,139)+'…':first),milestone:msOn?'Evidence for tranche 2 · under review':'',body:d.main,secs:d.secs.filter(x=>x.txt).map(x=>({l:x.l,sub:x.sub,txt:x.txt})),media,likes:0,date:today}:null;
+      Q.testimony.push({id:'q'+Date.now(),t:`${esc(d.title)} · Clinic Light`,s:`${typ} · ${TFMT.find(x=>x[0]===d.fmt)[1]} · sent just now${story?' · also for the website':''}`,story,det:{fmt:TFMT.find(x=>x[0]===d.fmt)[1],to:['ig-post','ig-reel','fb-post','tiktok'].includes(d.fmt)?'Posted publicly, no receiver list':d.rcv==='all'?`Everyone on the mailing list (${confirmed().length} people)`:`Selected: ${[...d.groups,...d.people].join(', ')}`,secs:d.secs.map(x=>({l:x.l,sub:x.sub,txt:x.txt,x:x.x})),quote:q,ms:msOn,web:!!story,media}});
       {const pr=d.secs.find(x=>x.k==='prayer'&&x.txt);if(pr)PRAYER.push({id:'p'+Date.now(),src:'clinic',text:pr.txt,from:'Share the fruit · '+today,inNl:false});}
       f.reset();$$('#te-rcv-sel .chip').forEach(b=>b.setAttribute('aria-pressed','false'));tPreview();toast('Sent for approval. It now waits in the admin portal under Testimonies.');break;}
     case 'followers':{const n=v('fo-e').split(/\s+/).filter(emailOk).length;toast(n?`${n} invitation${n>1?'s':''} sent. They join after confirming.`:'Add at least one valid email address.');if(n)f.reset();break;}
@@ -1952,6 +2137,44 @@ document.addEventListener('submit',e=>{
       if($$('.val-row',f).some(r=>!r.querySelector('[data-val-t]').value.trim()&&r.querySelector('[data-val-d]').value.trim())){err('val-err','A value has a description but no name. Add a name or remove it.');break;}
       err('val-err');VALUES.splice(0,VALUES.length,...vals);VALUES_PAGE.intro=v('val-intro').trim()||VALUES_PAGE.intro;
       audit('Published our values',`${vals.length} values`);toast('Published. The Our values page shows your changes.');break;}
+    case 'invite-admin':{
+      const name=v('ia-n').trim(), email=v('ia-e').trim().toLowerCase(), role=v('ia-r');
+      if(!emailOk(email)){err('ia-err','Enter a valid email address.');break;}
+      if(!me().p.super){err('ia-err','Only a super-admin can invite administrators.');break;}
+      if(!LIVE.admin&&ADMINS.some(a=>(a.email||'')===email)){err('ia-err','This person is already an administrator.');break;}
+      err('ia-err');
+      (async()=>{try{let tok;
+        if(LIVE.admin){tok=await rpc('admin_invite_create',{p_email:email,p_name:name,p_role:role});await LIVE.loadInvites();}
+        else{tok=Array.from(crypto.getRandomValues(new Uint8Array(24)),b=>b.toString(16).padStart(2,'0')).join('');
+          INVITES.forEach(i=>{if(i.email===email&&i.state==='open')i.state='withdrawn';});
+          const d=new Date(),e2=new Date(Date.now()+7*864e5),f=x=>String(x.getDate()).padStart(2,'0')+'/'+String(x.getMonth()+1).padStart(2,'0')+'/'+x.getFullYear();
+          INVITES.unshift({id:'i'+Date.now(),email,name,role,created:f(d),expires:f(e2),state:'open',token:tok});
+          audit('Invited administrator ('+role+')',email);}
+        go('admin');inviteDialog({email,name,role},tok);}catch(e2){err('ia-err',e2.message);}})();
+      break;}
+    case 'invite-accept':{
+      const I=S.inv, pw=v('iv-p'), nw=I.mode!=='login';
+      if(nw&&pw.length<8){err('iv-err','Choose a password of at least 8 characters.');break;}
+      if(nw&&pw!==v('iv-p2')){err('iv-err','The two passwords are not the same.');break;}
+      if(!pw){err('iv-err','Enter your password.');break;}
+      err('iv-err');
+      (async()=>{try{
+        if(!LIVE.sbc){const x=INVITES.find(i=>i.token===I.tok);if(x)x.state='used';ADMINS.push({n:'['+(I.info.name||roleName(I.info.role))+']',email:I.info.email,role:I.info.role,p:rolePerms(I.info.role)});
+          S.adminAs=ADMINS.length-1;I.info.state='used';audit('Accepted administrator invitation ('+I.info.role+')',I.info.email);S.mfa=null;toast('Invitation accepted. Now set up two-step login.');go('signin-code');return;}
+        let res;
+        if(nw){res=await LIVE.sbc.auth.signUp({email:I.info.email,password:pw,options:{data:{role:'supporter',display_name:I.info.name||''},emailRedirectTo:inviteLink(I.tok)}});
+          if(res.error){if(/registered|exists/i.test(res.error.message)){S.inv.mode='login';render();toast('You already have an account. Log in with your password to accept.');return;}err('iv-err',sbErr(res.error));return;}
+          if(!res.data.session){err('iv-err','Almost there: we sent you an email to confirm your address. Click the link in it, then open this invitation link again and choose "I already have an account".');return;}}
+        else{res=await LIVE.sbc.auth.signInWithPassword({email:I.info.email,password:pw});
+          if(res.error){err('iv-err',res.error.message==='Invalid login credentials'?'The password is not correct.':sbErr(res.error));return;}}
+        LIVE.token=res.data.session.access_token;
+        await rpc('admin_invite_accept',{p_token:I.tok});
+        I.info.state='used';
+        await LIVE.loadMe(res.data.user.id);
+        toast('Invitation accepted. Now set up two-step login.');
+        await LIVE.startMfa();
+      }catch(e2){err('iv-err',e2.message);}})();
+      break;}
     case 'quote':{const q=v('rq-q').trim();if(!q){toast('Write a short quote first.');break;}Q.missionary.push({id:'q'+Date.now(),t:'Quote for the first story',s:'Short quote for the website · waits for approval',quote:q});f.reset();toast('Quote sent for approval. The website team decides when it shows.');break;}
     case 'impact':{
       const n=v('im-n'), fr=v('im-f'), to=v('im-t');
@@ -1976,14 +2199,27 @@ async function sb(path,opt={}){
 }
 const isId=s=>/^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i.test(s||'');
 const hideSample=o=>Object.keys(o).forEach(k=>{const val=o[k];delete o[k];Object.defineProperty(o,k,{value:val,enumerable:false,writable:true,configurable:true});});
-const FMT_LABEL={newsletter:'Newsletter',communication_message:'Mission update',instagram_post:'Testimony',instagram_reel:'Testimony',facebook_post:'Testimony',tiktok_post:'Testimony'};
+const FMT_LABEL={newsletter:'Newsletter',communication_message:'Mission update',instagram_post:'Testimony',instagram_reel:'Testimony',facebook_post:'Testimony',tiktok_post:'Testimony',website:'Testimony'};
+// Files in the private bucket get a signed address that works for some hours; other addresses stay as they are.
+async function signMedia(rows){
+  const all=rows.flatMap(r=>r.media||[]), paths=[...new Set(all.map(m=>m.file_url).filter(u=>/^testimony-media\//.test(u||'')).map(u=>u.slice(16)))];
+  let signed={};
+  if(paths.length&&LIVE.sbc){try{const {data}=await LIVE.sbc.storage.from('testimony-media').createSignedUrls(paths,6*3600);(data||[]).forEach(x=>{if(x.signedUrl)signed[x.path]=x.signedUrl;});}catch(e){console.error(e);}}
+  rows.forEach(r=>{r._media=(r.media||[]).slice().sort((a,b)=>(a.sort_order||0)-(b.sort_order||0))
+    .map(m=>({kind:m.kind,url:/^testimony-media\//.test(m.file_url||'')?signed[m.file_url.slice(16)]:m.file_url})).filter(m=>m.url&&m.kind!=='text');});
+}
+const tstSecs=r=>(Array.isArray(r.sections)?r.sections:[]).filter(x=>x.enabled!==false).map(x=>({l:x.section||'',sub:x.subtitle||'',txt:x.text||''}));
+const tstType=r=>r.format==='website'||tstSecs(r).some(x=>/highlight/i.test(x.l))?'Testimony':(FMT_LABEL[r.format]||'Testimony');
+// A picture address placed safely inside a style attribute (quotes and brackets would break it)
+const cssUrl=u=>"url('"+String(u||'').replace(/['"\\()\s<>]/g,c=>'%'+c.charCodeAt(0).toString(16).padStart(2,'0'))+"')";
 const LIVE={on:false,
   async load(){
     const [ms,arts,artists,sts]=await Promise.all([
       sb('mission?select=id,name,evangelism_legal,public_location,beneficiary_group,description,budget_amount&status=eq.published&order=created_at'),
       sb('artwork?select=id,title,artist_id,mission_id,status,artwork_media(file_url,sort_order),auction(id,start_price,ends_at,status,bid(amount))&order=created_at'),
       sb('artist_profile?select=id,display_name,instagram_handle,statement'),
-      sb('testimony?select=id,mission_id,format,title,body,published_at&status=eq.published&order=published_at.desc')
+      sb('testimony?select=id,mission_id,format,title,body,sections,published_at,quote,milestone_evidence,media(kind,file_url,sort_order)&status=eq.published&order=published_at.desc')
+        .catch(e=>e.status===400?sb('testimony?select=id,mission_id,format,title,body,sections,published_at&status=eq.published&order=published_at.desc'):Promise.reject(e))
     ]);
     [MISSIONS,ARTISTS,HELPED].forEach(hideSample);
     ART.length=0; STORIES.length=0;
@@ -2004,10 +2240,12 @@ const LIVE={on:false,
         bid:amounts.length?Math.max(...amounts):+au.start_price,
         h:Math.round((new Date(au.ends_at)-Date.now())/36e5),likes:0,bids:amounts.length,
         sold:au.status==='ended'||r.status==='sold',
-        bg:img?`center/cover no-repeat url("${img.file_url}") #E5E5E5`:'#E5E5E5'});
+        bg:img?`center/cover no-repeat ${cssUrl(img.file_url)} #E5E5E5`:'#E5E5E5',
+        imgs:(r.artwork_media||[]).slice().sort((x,y)=>x.sort_order-y.sort_order).map(x=>`center/cover no-repeat ${cssUrl(x.file_url)} #E5E5E5`)});
     });
+    await signMedia(sts);
     sts.forEach(r=>{if(!MISSIONS[r.mission_id])return;
-      STORIES.push({id:r.id,m:r.mission_id,type:FMT_LABEL[r.format]||'Testimony',title:r.title,quote:r.body||'',milestone:'',likes:0,date:(r.published_at||'').slice(0,10)});});
+      STORIES.push({id:r.id,m:r.mission_id,type:tstType(r),title:r.title,quote:r.quote||(r.body||'').split('\n')[0].slice(0,160),body:r.body||'',secs:tstSecs(r),media:r._media,milestone:r.milestone_evidence?'Milestone reached':'',likes:0,date:(r.published_at||'').slice(0,10)});});
     SITE.mMode='manual'; SITE.mPick=Object.keys(MISSIONS).slice(0,3);
     SITE.aMode='closing';
     SITE.frame=STORIES.slice(0,3).map(x=>x.id);
@@ -2050,12 +2288,33 @@ const dmyhm=s=>{const d=new Date(s);return dmy(s)+' '+String(d.getHours()).padSt
 const PAY_ST={pending:['wait','To pay'],paid:['done','Paid'],held:['done','Paid · held for tranches'],partially_released:['done','Paid · partly released'],released:['done','Paid · released'],refunded:['no','Refunded'],failed:['no','Failed']};
 const sbErr=e=>(e&&(e.message||e.error_description))||'Something went wrong. Please try again.';
 async function rpc(fn,args){
-  const r=await fetch(SB_URL+'/rest/v1/rpc/'+fn,{method:'POST',headers:{apikey:SB_KEY,'Content-Type':'application/json',Authorization:'Bearer '+LIVE.token},body:JSON.stringify(args)});
+  const r=await fetch(SB_URL+'/rest/v1/rpc/'+fn,{method:'POST',headers:{apikey:SB_KEY,'Content-Type':'application/json',...(LIVE.token?{Authorization:'Bearer '+LIVE.token}:{})},body:JSON.stringify(args)});
   const t=await r.text(); let j=null; try{j=t?JSON.parse(t):null;}catch(_){}
   if(!r.ok) throw new Error((j&&j.message)||('Error '+r.status));
   return j;
 }
 Object.assign(LIVE,{
+  async submitTestimony(d,{quote,web,ms}){
+    const mid=LIVE.myMission, media=[];
+    for(const [kind,f] of d.files){
+      if(f.size>50*1024*1024) throw new Error(`"${f.name}" is larger than 50 MB.`);
+      const ext=((f.name.split('.').pop()||'').toLowerCase().replace(/[^a-z0-9]/g,'').slice(0,5))||'bin';
+      const path=`${mid}/${crypto.randomUUID()}.${ext}`;
+      const {error}=await LIVE.sbc.storage.from('testimony-media').upload(path,f,{contentType:f.type||undefined,upsert:false});
+      if(error) throw new Error(`"${f.name}" could not be uploaded. ${error.message||''}`.trim());
+      media.push({kind,path});
+    }
+    const soc=['ig-post','ig-reel','fb-post','tiktok','website'].includes(d.fmt);
+    return rpc('testimony_submit',{p_mission:mid,p_format:FMT_DB[d.fmt],p_recipient_mode:soc?null:(d.rcv==='all'?'all':'selected'),
+      p_title:d.title,p_body:d.main,p_sections:d.secs.filter(x=>x.txt).map(x=>({section:x.l,subtitle:x.sub,text:x.txt,extra:x.x||undefined,enabled:true})),
+      p_quote:quote,p_show_on_website:web,p_milestone:ms,p_media:media});
+  },
+  async loadInvites(){
+    const rows=await sb('admin_invite?select=id,email,full_name,role,created_at,expires_at,accepted_at,revoked_at&order=created_at.desc&limit=100').catch(()=>[]);
+    INVITES.length=0;
+    (rows||[]).forEach(r=>INVITES.push({id:r.id,email:r.email,name:r.full_name||'',role:r.role,created:dmy(r.created_at),expires:dmy(r.expires_at),
+      state:r.revoked_at?'withdrawn':r.accepted_at?'used':(new Date(r.expires_at)<new Date()?'expired':'open')}));
+  },
   async session(){const {data}=await LIVE.sbc.auth.getSession();LIVE.token=data.session?data.session.access_token:null;return data.session;},
   async loadMe(uid){const rows=await sb(`users?select=id,email,role,status&auth_user_id=eq.${uid}`);LIVE.me=rows&&rows[0]||null;return LIVE.me;},
   async signIn(email,pw){
@@ -2135,7 +2394,8 @@ Object.assign(LIVE,{
       sb('users?select=id,email,role,admin_permission!admin_id(permission)&role=in.(admin,super_admin)&order=email'),
       sb('application?select=id,form_type,status,submitted_at,non_sensitive_answers,users!user_id(email),organisation(legal_name,country_code)&status=in.(submitted,in_review)&order=submitted_at'),
       sb('auction?select=id,start_price,ends_at,mission_summary,artwork(title,size_class,piece_description,reason_for_mission,mission_id,artist_profile(display_name),mission(name))&status=eq.pending_approval'),
-      sb('testimony?select=id,title,format,recipient_mode,body,sections,mission_id,created_at,mission(name)&status=eq.submitted&order=created_at'),
+      sb('testimony?select=id,title,format,recipient_mode,body,sections,mission_id,created_at,quote,show_on_website,milestone_evidence,media(kind,file_url,sort_order),mission(name)&status=eq.submitted&order=created_at')
+        .catch(e=>e.status===400?sb('testimony?select=id,title,format,recipient_mode,body,sections,mission_id,created_at,mission(name)&status=eq.submitted&order=created_at'):Promise.reject(e)),
       sb('tranche?select=id,sequence,amount,trigger_type,payment(mission_id,auction_id,mission(name))&status=eq.ready'),
       sb('audit_log?select=created_at,action,target_type,users!actor_id(email)&order=created_at.desc&limit=200').catch(()=>[])
     ]);
@@ -2144,8 +2404,9 @@ Object.assign(LIVE,{
     [mine,...rest].filter(Boolean).forEach(a=>{const p={miss:0,arts:0,auc:0,pay:0,web:0,rules:0,log:0,super:0};
       (a.admin_permission||[]).forEach(x=>{if(PERM_UI[x.permission])p[PERM_UI[x.permission]]=1;});
       if(p.super) Object.keys(p).forEach(k=>p[k]=1);
-      ADMINS.push({n:nameOf(a.email),id:a.id,p,role:matchRole(p)});});
+      ADMINS.push({n:nameOf(a.email),email:(a.email||'').toLowerCase(),id:a.id,p,role:matchRole(p)});});
     S.adminAs=0;
+    if(ADMINS[0]&&ADMINS[0].p.super) await LIVE.loadInvites(); else INVITES.length=0;
     Object.keys(Q).forEach(k=>Q[k]=[]); Object.keys(QD).forEach(k=>delete QD[k]);
     apps.forEach(a=>{const kind=a.form_type==='artist'?'artist':'missionary', who=(a.organisation&&a.organisation.legal_name)||nameOf(a.users&&a.users.email);
       Q[kind].push({id:a.id,t:who,s:`${a.form_type.replace('_',' ')} application · submitted ${dmy(a.submitted_at)}`});
@@ -2153,11 +2414,12 @@ Object.assign(LIVE,{
     aucs.forEach(a=>{const w=a.artwork||{};
       Q.auction.push({id:a.id,t:`${w.title||'Artwork'} · ${(w.artist_profile&&w.artist_profile.display_name)||'artist'}`,s:`For ${(w.mission&&w.mission.name)||'mission'} · starting price ${eur(a.start_price)}`});
       QD[a.id]={f:[['Artwork',esc(w.title||'')],['Artist',esc((w.artist_profile&&w.artist_profile.display_name)||'')],['Funds',esc((w.mission&&w.mission.name)||'')],['Size',esc(w.size_class||'—')],['Starting price',eur(a.start_price)],['Auction ends',dmy(a.ends_at)],['Mission summary',esc(a.mission_summary||'')],['About the piece',esc(w.piece_description||'')],['Why this mission',esc(w.reason_for_mission||'')]],check:['Photos are sharp and show the whole work','Texts are checked','The mission is approved and still raising funds']};});
+    await signMedia(tsts);
     tsts.forEach(x=>{const mname=(x.mission&&x.mission.name)||'';
       const secs=(Array.isArray(x.sections)?x.sections:[]).filter(s=>s.enabled!==false).map(s=>({l:s.section||'',sub:s.subtitle||'',txt:s.text||''}));
       Q.testimony.push({id:x.id,t:`${x.title} · ${mname}`,s:`${FMT_LABEL[x.format]||x.format} · sent ${dmy(x.created_at)}`,
-        det:{fmt:FMT_LABEL[x.format]||x.format,to:x.recipient_mode==='all'?'Everyone on the mailing list':x.recipient_mode==='selected'?'Selected receivers':'Social media',secs:secs.length?secs:[{l:'Message',sub:'',txt:x.body||''}],quote:x.body||'',ms:false,web:true},
-        story:{id:x.id,m:x.mission_id,type:FMT_LABEL[x.format]||'Testimony',title:x.title,quote:x.body||'',milestone:'',likes:0,date:new Date().toISOString().slice(0,10)}});});
+        det:{fmt:FMT_LABEL[x.format]||x.format,to:x.format==='website'?'Website only, nothing is emailed or posted':x.recipient_mode==='all'?'Everyone on the mailing list':x.recipient_mode==='selected'?'Selected receivers':'Social media',secs:secs.length?secs:[{l:'Message',sub:'',txt:x.body||''}],quote:x.quote||'',ms:!!x.milestone_evidence,web:x.show_on_website!==false,media:x._media},
+        story:x.show_on_website===false?null:{id:x.id,m:x.mission_id,type:tstType(x),title:x.title,quote:x.quote||(x.body||'').split('\n')[0].slice(0,160),body:x.body||'',secs,media:x._media,milestone:x.milestone_evidence?'Milestone reached':'',likes:0,date:new Date().toISOString().slice(0,10)}});});
     trs.forEach(x=>{const p=x.payment||{}, mname=(p.mission&&p.mission.name)||'Mission';
       Q.payment.push({id:x.id,t:`${mname} · tranche ${x.sequence}`,s:`${eur(x.amount)} · released on ${x.trigger_type}${+x.amount>=1000?' · above two-approver threshold':''}`,big:+x.amount>=1000,self:false});
       QD[x.id]={f:[['Mission',esc(mname)],['Tranche',String(x.sequence)],['Amount',eur(x.amount)],['Released when',esc(x.trigger_type)],['Rule','Whoever approved the auction cannot approve this payment. €1,000 or more needs two approvers.']]};});
